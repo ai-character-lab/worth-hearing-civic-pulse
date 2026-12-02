@@ -1,0 +1,16 @@
+{
+  "name": "worth-hearing-civic-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Worth Hearing — Live UK Parliament Civic Pulse tracker (Bills, Commons & Lords Divisions, Petitions) powered by Open Parliament Licence v3.0 APIs.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.js",
+    "deploy:cf": "npx wrangler deploy",
+    "deploy:gcp": "./deploy-cloud-run.sh"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

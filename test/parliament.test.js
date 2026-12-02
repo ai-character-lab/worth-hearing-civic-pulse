@@ -1,0 +1,145 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  classifyTopics,
+  stripHtml,
+  stageProgress,
+  normaliseBills,
+  normaliseCommonsDivisions,
+  normaliseLordsDivisions,
+  normalisePetitions,
+  buildCivicPulse,
+} from "../src/parliament.js";
+import worker from "../src/worker.js";
+
+test("classifyTopics assigns accurate UK civic tags", () => {
+  assert.deepEqual(classifyTopics("Finance Bill Committee: New Clause 24"), ["Economy & Tax"]);
+  assert.deepEqual(classifyTopics("Courts and Tribunals Bill"), ["Justice & Courts"]);
+  assert.deepEqual(classifyTopics("Do not extend the BBC licence fee to streaming services"), ["Media & Tech"]);
+  assert.deepEqual(classifyTopics("Miscellaneous administrative order"), ["General"]);
+});
+
+test("stripHtml removes markup and decodes basic entities", () => {
+  assert.equal(
+    stripHtml("<p>Lord Wolfson moved amendment 40 &amp; clause 16.</p>"),
+    "Lord Wolfson moved amendment 40 & clause 16."
+  );
+});
+
+test("stageProgress maps Parliamentary stages cleanly", () => {
+  assert.equal(stageProgress("2nd reading", "2R", false).index, 1);
+  assert.equal(stageProgress("Committee stage", "CS", false).index, 2);
+  assert.equal(stageProgress("Royal Assent", "RA", true).index, 5);
+});
+
+test("normaliseBills computes upcoming sitting countdown and score", () => {
+  const nowMs = Date.parse("2026-12-02T10:00:00Z");
+  const bills = normaliseBills(
+    {
+      items: [
+        {
+          billId: 4202,
+          shortTitle: "National Police Chiefs' Council (Guidance) Bill",
+          currentHouse: "Commons",
+          originatingHouse: "Commons",
+          lastUpdate: "2026-12-02T09:24:15Z",
+          isAct: false,
+          isDefeated: false,
+          currentStage: {
+            description: "2nd reading",
+            abbreviation: "2R",
+            stageSittings: [{ date: "2026-12-04T00:00:00Z" }],
+          },
+        },
+      ],
+    },
+    nowMs
+  );
+  assert.equal(bills.length, 1);
+  assert.equal(bills[0].daysToSitting, 2);
+  assert.equal(bills[0].url, "https://bills.parliament.uk/bills/4202");
+  assert.ok(bills[0].topics.includes("Justice & Courts"));
+});
+
+test("normaliseCommonsDivisions & normaliseLordsDivisions flag defeats and close margins", () => {
+  const commons = normaliseCommonsDivisions([
+    {
+      DivisionId: 2511,
+      Number: 151,
+      Title: "Finance Bill Committee: New Clause 24",
+      Date: "2026-12-01T19:17:00",
+      AyeCount: 210,
+      NoCount: 225,
+      AyeTellers: [{ Name: "Claire Young", Party: "Liberal Democrat", PartyAbbreviation: "LD", PartyColour: "fc7d0b" }],
+      NoTellers: [],
+    },
+  ]);
+  assert.equal(commons[0].margin, 15);
+  assert.equal(commons[0].isClose, true);
+  assert.equal(commons[0].ayeTellers[0].colour, "#fc7d0b");
+
+  const lords = normaliseLordsDivisions([
+    {
+      divisionId: 3750,
+      number: 5,
+      title: "Courts and Tribunals Bill",
+      isGovernmentWin: false,
+      authoritativeContentCount: 145,
+      authoritativeNotContentCount: 120,
+      amendmentMotionNotes: "<p>Amendment 40 carried.</p>",
+    },
+  ]);
+  assert.equal(lords[0].govDefeat, true);
+  assert.ok(lords[0].score >= 80);
+});
+
+test("normalisePetitions calculates 10k/100k thresholds", () => {
+  const nowMs = Date.parse("2026-12-02T10:00:00Z");
+  const pets = normalisePetitions(
+    {
+      data: [
+        {
+          id: 769762,
+          attributes: {
+            action: "Do not extend the BBC licence fee to streaming services",
+            background: "Public concern over licence fee scope.",
+            signature_count: 945543,
+            closing_date: "2026-12-11",
+          },
+        },
+      ],
+    },
+    nowMs
+  );
+  assert.equal(pets[0].hasDebateThreshold, true);
+  assert.equal(pets[0].pctOf100k, 100);
+  assert.equal(pets[0].daysLeft, 9);
+});
+
+test("buildCivicPulse degrades gracefully if one upstream API fails", async () => {
+  const fakeFetch = async (url) => {
+    if (url.includes("lordsvotes-api")) {
+      throw new Error("Upstream timeout");
+    }
+    if (url.includes("bills-api")) {
+      return { ok: true, json: async () => ({ items: [] }) };
+    }
+    if (url.includes("commonsvotes-api")) {
+      return { ok: true, json: async () => [] };
+    }
+    return { ok: true, json: async () => ({ data: [] }) };
+  };
+
+  const pulse = await buildCivicPulse(fakeFetch, Date.parse("2026-12-02T10:00:00Z"));
+  assert.equal(pulse.errors.length, 1);
+  assert.match(pulse.errors[0], /Lords Votes API/);
+  assert.ok(Array.isArray(pulse.radar));
+});
+
+test("Cloudflare Worker /api/health returns 200 OK JSON", async () => {
+  const res = await worker.fetch(new Request("https://worth-hearing-pulse.workers.dev/api/health"), {}, {});
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.runtime, "cloudflare-workers");
+});
