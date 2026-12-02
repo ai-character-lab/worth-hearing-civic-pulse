@@ -32,6 +32,7 @@
           <span class="dot"></span>
           <span id="updatedLabel">Connecting to Westminster…</span>
         </div>
+        <button class="btn btn-ghost" id="aboutBtn" type="button">About &amp; Sources</button>
         <button class="btn btn-ghost" id="themeToggle" type="button" title="Toggle Slate / Paper theme">Paper Mode</button>
         <button class="btn btn-teal" id="refreshBtn" type="button">Refresh Live</button>
       </div>
@@ -79,12 +80,66 @@
     <div class="container footer-inner">
       <p>
         <strong>Worth Hearing</strong> · Non-partisan UK Parliament tracker.
+        <button class="link-btn" id="footerAboutBtn" type="button">About &amp; How It Works</button> ·
         Contains Parliamentary information licensed under the
         <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/" target="_blank" rel="noopener">Open Parliament Licence v3.0</a>.
       </p>
       <p class="mono">Sources: bills-api · commonsvotes-api · lordsvotes-api · petition.parliament.uk</p>
     </div>
   </footer>
+
+  <!-- About & Sources Modal -->
+  <div class="modal-backdrop hidden" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">WORTH HEARING · METHODOLOGY &amp; PRIMARY SOURCES</div>
+          <h2 id="aboutModalTitle">About UK Parliament Civic Pulse</h2>
+        </div>
+        <button class="btn btn-ghost" id="aboutModalClose" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body about-body">
+        <p>
+          <strong>Civic Pulse</strong> is a free, independent, non-partisan public tool built by
+          <strong>Worth Hearing</strong>. It aggregates live Parliamentary activity directly from official UK Parliament
+          APIs with zero ads, zero user tracking, and zero editorial spin.
+        </p>
+
+        <h4>1. Live Official Data Sources (Open Parliament Licence v3.0)</h4>
+        <ul>
+          <li><strong>Active Bills:</strong> <code>bills-api.parliament.uk</code> — latest 24 updated Commons &amp; Lords Bills, legislative stages, upcoming sitting dates, and direct Bill Text &amp; Explanatory Notes PDF downloads.</li>
+          <li><strong>House of Commons Divisions:</strong> <code>commonsvotes-api.parliament.uk</code> — latest 20 recorded votes with Aye/No tallies, margins, and party tellers.</li>
+          <li><strong>House of Lords Divisions:</strong> <code>lordsvotes-api.parliament.uk</code> — latest 20 divisions with Content/Not Content counts, amendment notes, and Government defeat flags.</li>
+          <li><strong>UK Parliament Petitions:</strong> <code>petition.parliament.uk</code> — top 20 open petitions tracked against the 10,000 (Government response) and 100,000 (Westminster debate) thresholds.</li>
+        </ul>
+
+        <h4>2. How the Editorial Radar Signal Score Works (0–99)</h4>
+        <p>
+          The <strong>Editorial Radar</strong> tab ranks items using transparent, non-partisan public-interest rules — never by party preference:
+        </p>
+        <ul>
+          <li><strong>Divisions:</strong> Higher scores for narrow margins (≤ 35 votes in Commons, ≤ 25 in Lords), high turnout, and House of Lords Government defeats.</li>
+          <li><strong>Bills:</strong> Higher scores as legislation advances through Committee, Report, and Third Reading, or when a sitting is scheduled within the next 7 days.</li>
+          <li><strong>Petitions:</strong> Higher scores as signatures pass 10k, 50k, 100k, and 500k, or approach their closing date.</li>
+        </ul>
+
+        <h4>3. How Anyone Can Use It</h4>
+        <ul>
+          <li><strong>Citizens &amp; Students:</strong> Click any card title or <em>Vote Record ↗</em> to verify primary Parliamentary records directly, or toggle <em>Paper Mode</em> for print-friendly reading.</li>
+          <li><strong>Journalists &amp; Researchers:</strong> Use <em>NotebookLM PDFs</em> on any Bill to grab official Bill Text &amp; Explanatory Notes PDFs, or <em>Copy Brief</em> to generate a cited research starter.</li>
+          <li><strong>Open Source &amp; Architecture:</strong> Zero-dependency Node.js / Edge Worker codebase with a 5-minute API cache. Inspect or fork the source on
+            <a href="https://github.com/ai-character-lab/worth-hearing-civic-pulse" target="_blank" rel="noopener">GitHub ↗</a>.
+          </li>
+        </ul>
+
+        <div class="about-links">
+          <a class="btn btn-sm btn-teal" href="https://www.youtube.com/@worthhearing_official" target="_blank" rel="noopener">Worth Hearing YouTube ↗</a>
+          <a class="btn btn-sm" href="https://github.com/ai-character-lab/worth-hearing-civic-pulse" target="_blank" rel="noopener">View Source on GitHub ↗</a>
+          <a class="btn btn-sm" href="/api/pulse" target="_blank" rel="noopener">Raw Live JSON API ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Publications Modal for NotebookLM PDFs -->
   <div class="modal-backdrop hidden" id="pubModal" role="dialog" aria-modal="true" aria-labelledby="pubModalTitle">

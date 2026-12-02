@@ -437,4 +437,20 @@ document.getElementById("pubModal").addEventListener("click", (e) => {
   }
 });
 
+const aboutModal = document.getElementById("aboutModal");
+function openAbout() { aboutModal.classList.remove("hidden"); }
+function closeAbout() { aboutModal.classList.add("hidden"); }
+document.getElementById("aboutBtn").addEventListener("click", openAbout);
+document.getElementById("footerAboutBtn").addEventListener("click", openAbout);
+document.getElementById("aboutModalClose").addEventListener("click", closeAbout);
+aboutModal.addEventListener("click", (e) => {
+  if (e.target.id === "aboutModal") closeAbout();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeAbout();
+    document.getElementById("pubModal").classList.add("hidden");
+  }
+});
+
 loadPulse(false);
