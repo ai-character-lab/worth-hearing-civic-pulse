@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en" data-theme="c1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Council Spend Spotlight (2026/27 YTD) — Worth Hearing</title>
+  <meta name="description" content="Explore £3.79bn across 428,512 live 2026/27 council £500+ payments from 10 English councils across all 5 tiers — reconciled to £0.00 ahead of the 8 Feb 2027 MHCLG transparency consultation." />
+  <link rel="canonical" href="https://worthhearing.co.uk/spend/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#111318" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Worth Hearing" />
+  <meta property="og:title" content="What goes dark if England scraps council spend transparency? (£3.79bn audited)" />
+  <meta property="og:description" content="46 live 2026/27 CSVs from 10 English councils across all 5 tiers — search real £500+ receipts and respond to the MHCLG consultation before 8 Feb 2027." />
+  <meta property="og:url" content="https://worthhearing.co.uk/spend/" />
+  <meta property="og:image" content="https://worthhearing.co.uk/og-spend.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@worthhearinguk" />
+  <meta name="twitter:title" content="What goes dark if England scraps council spend transparency?" />
+  <meta name="twitter:description" content="£3.79bn across 428,512 live 2026/27 £500+ supplier payments in 10 English councils. Explore the receipts & respond before 8 Feb 2027." />
+  <meta name="twitter:image" content="https://worthhearing.co.uk/og-spend.png" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Dataset","name":"Worth Hearing 10-Council Spend Spotlight (FY 2026/27 YTD)","url":"https://worthhearing.co.uk/spend/","description":"Audited FY 2026/27 £500+ supplier payments across 10 English councils (2 per tier) reconciled to £0.00 against 46 official Local Government Transparency Code CSVs.","creator":{"@type":"Organization","name":"Worth Hearing","url":"https://worthhearing.co.uk/","sameAs":["https://www.youtube.com/@worthhearing_official","https://www.tiktok.com/@worthhearingofficial","https://www.instagram.com/worthhearingofficial/","https://x.com/worthhearinguk","https://www.facebook.com/people/Worth-Hearing/61597196006540/"]}}
+  </script>
+  <style>
+    :root {
+      --bg: #111318;
+      --surface: #1A1E27;
+      --surface-alt: #222836;
+      --border: #2D3546;
+      --ink: #FFFFFF;
+      --muted: #9AA5B8;
+      --accent: #4EA8A2;
+      --accent-soft: rgba(78, 168, 162, 0.16);
+      --warn: #E06D53;
+      --warn-soft: rgba(224, 109, 83, 0.16);
+      --bar-bg: #252C3A;
+      --mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
+    html[data-theme="civic"] {
+      --bg: #F6F3EC;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE3;
+      --border: #D8D2C5;
+      --ink: #14171C;
+      --muted: #5A6370;
+      --accent: #0F6E6A;
+      --accent-soft: rgba(15, 110, 106, 0.12);
+      --warn: #C04A32;
+      --warn-soft: rgba(192, 74, 50, 0.12);
+      --bar-bg: #E5E0D5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: var(--sans); line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .stripe { height: 5px; background: var(--accent); width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      align-items: center; justify-content: space-between;
+      padding-bottom: 20px; border-bottom: 1.5px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 10px; height: 32px; border-radius: 2px; background: var(--accent); }
+    .brand h1 { font-size: 18px; letter-spacing: 2px; font-weight: 900; }
+    .brand p { font-size: 11px; letter-spacing: 1.5px; color: var(--muted); font-weight: 700; }
+    .theme-toggle {
+      display: inline-flex; gap: 6px; padding: 4px;
+      border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .theme-btn {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .theme-btn.active { background: var(--accent); color: #fff; }
+    .hero { margin-top: 28px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--warn-soft); color: var(--warn);
+      font-size: 12px; font-weight: 800; letter-spacing: 1.1px; margin-bottom: 14px;
+    }
+    .hero h2 { font-size: clamp(28px, 4.5vw, 44px); font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; }
+    .hero h2 span { color: var(--accent); }
+    .hero .sub { margin-top: 12px; font-size: 16px; color: var(--muted); max-width: 780px; }
+
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-top: 24px;
+    }
+    .kpi {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+    }
+    .kpi.accent { border-color: var(--accent); }
+    .kpi.warn { border-color: var(--warn); }
+    .kpi .k { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: var(--muted); }
+    .kpi .v { font-size: 34px; font-weight: 900; font-family: var(--mono); margin: 4px 0; }
+    .kpi.accent .v { color: var(--accent); }
+    .kpi.warn .v { color: var(--warn); }
+    .kpi .d { font-size: 13px; color: var(--muted); }
+
+    section { margin-top: 36px; }
+    section h3 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .sec-sub { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+    .panel {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 20px;
+    }
+    .bar-item {
+      padding: 10px 12px; border-radius: 10px; cursor: pointer;
+      transition: background 0.15s; margin-bottom: 6px;
+    }
+    .bar-item:hover, .bar-item.selected { background: var(--surface-alt); outline: 1.5px solid var(--accent); }
+    .bar-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; gap: 8px; }
+    .bar-meta { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+    .track { height: 10px; border-radius: 999px; background: var(--bar-bg); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .fill.warn { background: var(--warn); }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center;
+    }
+    .controls input, .controls select {
+      background: var(--surface); color: var(--ink);
+      border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; font-size: 14px; font-family: var(--sans);
+    }
+    .controls input { flex: 1; min-width: 220px; }
+    .reset-btn {
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .table-wrap {
+      overflow-x: auto; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); background: var(--surface-alt); }
+    td.num { font-family: var(--mono); font-weight: 800; text-align: right; white-space: nowrap; }
+    td.mono { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 700; background: var(--accent-soft); color: var(--accent);
+    }
+    .cta {
+      margin-top: 36px; padding: 24px; border-radius: 16px;
+      background: var(--surface-alt); border: 2px solid var(--accent);
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    }
+    .cta a.btn {
+      display: inline-block; padding: 12px 20px; border-radius: 10px;
+      background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: 14px;
+    }
+    footer {
+      margin-top: 36px; font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border); padding-top: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px;
+    }
+    .footer-socials { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .footer-socials a {
+      color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 700;
+      border-bottom: 2px solid var(--accent); padding-bottom: 1px;
+    }
+    .footer-socials a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="stripe"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1 id="brandTitle">WORTH HEARING</h1>
+          <p id="brandSub">COUNCIL SPEND SPOTLIGHT · FY 2026/27 AUDIT</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/" style="text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700">← Civic Pulse</a><div class="theme-toggle" role="group" aria-label="Theme switcher">
+        <button class="theme-btn active" data-set-theme="c1">Dark</button>
+        <button class="theme-btn" data-set-theme="civic">Light</button>
+      </div></div>
+    </header>
+
+    <div class="hero">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="pill" style="margin-bottom:0">MHCLG CONSULTATION OPEN UNTIL 8 FEBRUARY 2027</div>
+        <a href="https://www.gov.uk/government/consultations/proposal-to-abolish-the-local-government-transparency-code" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px">Respond on GOV.UK →</a>
+      </div>
+      <h2>What goes dark if England scraps <span>council spend transparency?</span></h2>
+      <p class="sub">England's 317 councils budget £151.3bn in 2026–27. Explore 46 live 2026/27 £500+ CSVs from 10 councils across all 5 tiers — reconciled to £0.00 against the raw council files.</p>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <section class="grid-2">
+      <div class="panel">
+        <h3>10 Councils, 5 Tiers (Monthly Avg ≥£500)</h3>
+        <p class="sec-sub">Tap any council to filter the live receipts table below.</p>
+        <div id="councilBars"></div>
+      </div>
+      <div class="panel">
+        <h3>Where the £3.79bn Went</h3>
+        <p class="sec-sub">Tap any category to filter receipts. Highlighted items vanish from annual accounts.</p>
+        <div id="catBars"></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Live 2026/27 Receipts Explorer</h3>
+      <p class="sec-sub">Showing verified high-value &amp; cross-category sample invoices from all 10 councils, each citing its exact raw CSV file and row number.</p>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search supplier, purpose, or council (e.g. Suez, Heywood, Homeless, Bristol)..." />
+        <select id="councilFilter"><option value="">All 10 councils</option></select>
+        <select id="catFilter"><option value="">All categories</option></select>
+        <button class="reset-btn" id="resetBtn">Reset filters</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Council</th>
+              <th>Supplier</th>
+              <th>Purpose / Service</th>
+              <th>Category</th>
+              <th style="text-align:right">Amount</th>
+              <th>CSV Provenance</th>
+            </tr>
+          </thead>
+          <tbody id="receiptRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h3>The ONS Proof: 10 Councils, 10 Different Formats</h3>
+      <p class="sec-sub">Every council in our sample uses a different CSV schema — supporting the ONS Data Science Campus (2023) case for standardisation rather than abolition.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Council</th>
+              <th>Tier</th>
+              <th>Encoding</th>
+              <th>Cols</th>
+              <th>Amount Header</th>
+              <th>Supplier Header</th>
+              <th>Date Format</th>
+              <th>Threshold</th>
+            </tr>
+          </thead>
+          <tbody id="schemaRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="cta">
+      <div>
+        <h3 style="margin-bottom:4px">Respond to the MHCLG Consultation (closes 8 Feb 2027)</h3>
+        <p style="font-size:14px;color:var(--muted)">Proposal to abolish the Local Government Transparency Code 2015 · Email: <code>localaudit@communities.gov.uk</code></p>
+      </div>
+      <a class="btn" href="https://www.gov.uk/government/consultations/proposal-to-abolish-the-local-government-transparency-code" target="_blank" rel="noopener">Open GOV.UK Consultation →</a>
+    </div>
+
+    <footer>
+      <div style="max-width:740px">
+        Data pulled 5 Dec 2026 directly from official council open-data portals (Stockport, Calderdale, Devon, Suffolk, Bristol, York, Camden, Barnet, Rushmoor, Uttlesford) and MHCLG Revenue Expenditure statistics. Every council total reconciled to £0.00 against raw CSVs.
+      </div>
+      <nav class="footer-socials" aria-label="Follow Worth Hearing">
+        <a href="https://www.youtube.com/@worthhearing_official" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@worthhearingofficial" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.instagram.com/worthhearingofficial/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://x.com/worthhearinguk" target="_blank" rel="noopener">X</a>
+        <a href="https://www.facebook.com/people/Worth-Hearing/61597196006540/" target="_blank" rel="noopener">Facebook</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const fmtM = (n) => n >= 1e9 ? `£${(n / 1e9).toFixed(2)}bn` : `£${(n / 1e6).toFixed(1)}m`;
+    const fmtGBP = (n) => "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = btn.dataset.setTheme;
+        document.documentElement.setAttribute("data-theme", t);
+        document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    let DATA = null;
+    async function init() {
+      const res = await fetch("./data.json");
+      DATA = await res.json();
+      const s = DATA.summary;
+      const t = s.totals;
+
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi accent"><div class="k">£500+ CODE SPEND (10 COUNCILS)</div><div class="v">${fmtM(t.over_500_gbp)}</div><div class="d">${t.over_500_rows.toLocaleString("en-GB")} payments · £0.00 audit diff</div></div>
+        <div class="kpi"><div class="k">ENGLAND BACKDROP (317 COUNCILS)</div><div class="v">£${s.national_macro.fy_2026_27_budget_revenue_bn_gbp}bn</div><div class="d">2026–27 budgeted revenue spend (MHCLG)</div></div>
+        <div class="kpi"><div class="k">ALL PUBLISHED ROWS</div><div class="v">${t.all_published_rows.toLocaleString("en-GB")}</div><div class="d">${fmtM(t.all_published_gbp)} across 46 official CSVs</div></div>
+        <div class="kpi warn"><div class="k">FORMAT CHAOS PROVED</div><div class="v">10 / 10</div><div class="d">${t.distinct_amount_headers} amount headers · ${t.distinct_supplier_headers} supplier headers</div></div>
+      `;
+
+      const councils = [...s.councils].sort((a, b) => b.monthly_avg_over_500_gbp - a.monthly_avg_over_500_gbp);
+      const maxMo = councils[0].monthly_avg_over_500_gbp;
+      const cSel = document.getElementById("councilFilter");
+      document.getElementById("councilBars").innerHTML = councils.map((c) => {
+        cSel.insertAdjacentHTML("beforeend", `<option value="${c.slug}">${esc(c.name)} (${esc(c.tier)})</option>`);
+        const pct = Math.max(3, (c.monthly_avg_over_500_gbp / maxMo) * 100).toFixed(1);
+        return `<div class="bar-item" data-council="${c.slug}">
+          <div class="bar-top"><span>${esc(c.name)}</span><span style="font-family:var(--mono)">${fmtM(c.monthly_avg_over_500_gbp)}/mo</span></div>
+          <div class="bar-meta">${esc(c.tier)} · ${esc(c.control_2026)} · ${c.month_count}m (${fmtM(c.over_500_gbp)} YTD)</div>
+          <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join("");
+
+      const cats = Object.entries(s.categories_over_500);
+      const maxCat = cats[0][1];
+      const catSel = document.getElementById("catFilter");
+      document.getElementById("catBars").innerHTML = cats.map(([name, val]) => {
+        catSel.insertAdjacentHTML("beforeend", `<option value="${esc(name)}">${esc(name)}</option>`);
+        const pct = ((val / t.over_500_gbp) * 100).toFixed(1);
+        const w = Math.max(3, (val / maxCat) * 100).toFixed(1);
+        const warn = /Consultancy|IT & Digital|Grants/.test(name) ? "warn" : "";
+        return `<div class="bar-item" data-cat="${esc(name)}">
+          <div class="bar-top"><span>${esc(name)}</span><span style="font-family:var(--mono)">${fmtM(val)} (${pct}%)</span></div>
+          <div class="track" style="margin-top:6px"><div class="fill ${warn}" style="width:${w}%"></div></div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("schemaRows").innerHTML = s.schema_audit.map((r) => `
+        <tr>
+          <td><strong>${esc(r.council)}</strong></td>
+          <td>${esc(r.tier)}</td>
+          <td class="mono">${esc(r.encoding)}</td>
+          <td class="mono">${r.column_count}</td>
+          <td class="mono" style="color:var(--accent)">"${esc(r.amount_col)}"</td>
+          <td class="mono">"${esc(r.supplier_col)}"</td>
+          <td class="mono">${esc(r.date_fmt)}</td>
+          <td class="mono" style="color:var(--warn)">£${r.threshold_gbp}+</td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll("[data-council]").forEach((el) => {
+        el.addEventListener("click", () => {
+          cSel.value = cSel.value === el.dataset.council ? "" : el.dataset.council;
+          renderTable();
+        });
+      });
+      document.querySelectorAll("[data-cat]").forEach((el) => {
+        el.addEventListener("click", () => {
+          catSel.value = catSel.value === el.dataset.cat ? "" : el.dataset.cat;
+          renderTable();
+        });
+      });
+      ["search", "councilFilter", "catFilter"].forEach((id) => document.getElementById(id).addEventListener("input", renderTable));
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        document.getElementById("search").value = "";
+        cSel.value = "";
+        catSel.value = "";
+        renderTable();
+      });
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const cf = document.getElementById("councilFilter").value;
+      const catf = document.getElementById("catFilter").value;
+      document.querySelectorAll("[data-council]").forEach((el) => el.classList.toggle("selected", cf && el.dataset.council === cf));
+      document.querySelectorAll("[data-cat]").forEach((el) => el.classList.toggle("selected", catf && el.dataset.cat === catf));
+
+      const filtered = DATA.sample_transactions.filter((r) => {
+        if (cf && r.council_slug !== cf) return false;
+        if (catf && r.category !== catf) return false;
+        if (q && !`${r.council_name} ${r.supplier} ${r.purpose} ${r.service_area} ${r.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => b.amount_gbp - a.amount_gbp).slice(0, 120);
+
+      document.getElementById("receiptRows").innerHTML = filtered.length
+        ? filtered.map((r) => `
+          <tr>
+            <td class="mono">${esc(r.date)}</td>
+            <td><strong>${esc(r.council_name)}</strong></td>
+            <td>${esc(r.supplier)}</td>
+            <td style="color:var(--muted)">${esc(r.purpose || r.service_area)}</td>
+            <td><span class="badge">${esc(r.category)}</span></td>
+            <td class="num">${fmtGBP(r.amount_gbp)}</td>
+            <td class="mono">${esc(r.source_file)}:${r.row_index}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">No matching receipts in sample.</td></tr>`;
+    }
+    init();
+  </script>
+</body>
+</html>
