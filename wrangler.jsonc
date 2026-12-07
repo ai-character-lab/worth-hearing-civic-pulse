@@ -7,7 +7,21 @@
     "binding": "ASSETS"
   },
   "compatibility_date": "2026-10-25",
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "worthhearing.co.uk",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.worthhearing.co.uk",
+      "custom_domain": true
+    },
+    {
+      "pattern": "pulse.worthhearing.co.uk",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": false
   }
