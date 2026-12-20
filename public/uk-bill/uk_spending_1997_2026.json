@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "title": "THE UK OVERSEAS, TREATY & ASYLUM BILL",
+    "subtitle": "1997–2026 · Blair to Starmer · Cash Spent vs. Multi-Year Commitments",
+    "period": "1997–2026",
+    "generated_date": "2026-12-17",
+    "currency": "GBP",
+    "editorial_note": "Figures are nominal (cash terms) unless marked NPV (Net Present Value). Overlapping budgets are explicitly flagged to avoid double-counting.",
+    "sources": [
+      "HM Treasury — Public Expenditure Statistical Analyses (PESA) & EU Finances Statements",
+      "House of Commons Library — Research Briefings (Ukraine, ODA, Asylum, Chagos, CBP-7886)",
+      "National Audit Office (NAO) — Asylum Accommodation & Support Contracts",
+      "FCDO — Statistics on International Development (1997–2025)",
+      "Office for Budget Responsibility (OBR) & Home Office Annual Accounts"
+    ]
+  },
+  "eras": [
+    {"id": "blair", "label": "Blair", "party": "LAB", "years": "1997–2007", "start": 1997, "end": 2007, "color": "#C82333"},
+    {"id": "brown", "label": "Brown", "party": "LAB", "years": "2007–2010", "start": 2007, "end": 2010, "color": "#B01D2B"},
+    {"id": "coalition", "label": "Cameron (Coalition)", "party": "CON/LD", "years": "2010–2015", "start": 2010, "end": 2015, "color": "#1D6FA5"},
+    {"id": "con", "label": "Cameron / May / Johnson / Truss / Sunak", "party": "CON", "years": "2015–2024", "start": 2015, "end": 2024, "color": "#0057A8"},
+    {"id": "starmer", "label": "Starmer", "party": "LAB", "years": "2024–2026", "start": 2024, "end": 2026, "color": "#C82333"}
+  ],
+  "oda_annual_millions": [
+    {"year": 1997, "gbp_m": 2096, "gni_pct": 0.26, "party": "LAB"},
+    {"year": 1998, "gbp_m": 2332, "gni_pct": 0.27, "party": "LAB"},
+    {"year": 1999, "gbp_m": 2118, "gni_pct": 0.24, "party": "LAB"},
+    {"year": 2000, "gbp_m": 2974, "gni_pct": 0.32, "party": "LAB"},
+    {"year": 2001, "gbp_m": 3179, "gni_pct": 0.32, "party": "LAB"},
+    {"year": 2002, "gbp_m": 3281, "gni_pct": 0.31, "party": "LAB"},
+    {"year": 2003, "gbp_m": 3847, "gni_pct": 0.34, "party": "LAB"},
+    {"year": 2004, "gbp_m": 4302, "gni_pct": 0.36, "party": "LAB"},
+    {"year": 2005, "gbp_m": 5926, "gni_pct": 0.47, "party": "LAB"},
+    {"year": 2006, "gbp_m": 6770, "gni_pct": 0.51, "party": "LAB"},
+    {"year": 2007, "gbp_m": 4921, "gni_pct": 0.36, "party": "LAB"},
+    {"year": 2008, "gbp_m": 6356, "gni_pct": 0.43, "party": "LAB"},
+    {"year": 2009, "gbp_m": 7301, "gni_pct": 0.51, "party": "LAB"},
+    {"year": 2010, "gbp_m": 8529, "gni_pct": 0.57, "party": "COAL"},
+    {"year": 2011, "gbp_m": 8629, "gni_pct": 0.56, "party": "COAL"},
+    {"year": 2012, "gbp_m": 8802, "gni_pct": 0.56, "party": "COAL"},
+    {"year": 2013, "gbp_m": 11407, "gni_pct": 0.70, "party": "COAL"},
+    {"year": 2014, "gbp_m": 11700, "gni_pct": 0.70, "party": "COAL"},
+    {"year": 2015, "gbp_m": 12136, "gni_pct": 0.70, "party": "CON"},
+    {"year": 2016, "gbp_m": 13385, "gni_pct": 0.70, "party": "CON"},
+    {"year": 2017, "gbp_m": 13906, "gni_pct": 0.71, "party": "CON"},
+    {"year": 2018, "gbp_m": 14547, "gni_pct": 0.71, "party": "CON"},
+    {"year": 2019, "gbp_m": 15176, "gni_pct": 0.70, "party": "CON"},
+    {"year": 2020, "gbp_m": 14488, "gni_pct": 0.70, "party": "CON"},
+    {"year": 2021, "gbp_m": 11461, "gni_pct": 0.51, "party": "CON"},
+    {"year": 2022, "gbp_m": 12785, "gni_pct": 0.49, "party": "CON"},
+    {"year": 2023, "gbp_m": 15374, "gni_pct": 0.58, "party": "CON"},
+    {"year": 2024, "gbp_m": 14080, "gni_pct": 0.50, "party": "LAB"},
+    {"year": 2025, "gbp_m": 13100, "gni_pct": 0.44, "party": "LAB"}
+  ],
+  "asylum_recent_billions": [
+    {"fy": "2014/15", "gbp_bn": 0.5, "note": "<£1bn era", "party": "COAL"},
+    {"fy": "2019/20", "gbp_bn": 0.9, "note": "AASC starts", "party": "CON"},
+    {"fy": "2021/22", "gbp_bn": 2.1, "note": "Backlog rises", "party": "CON"},
+    {"fy": "2022/23", "gbp_bn": 3.6, "note": "£2.2bn hotels", "party": "CON"},
+    {"fy": "2023/24", "gbp_bn": 4.7, "note": "£3.1bn hotels", "party": "CON"},
+    {"fy": "2024/25", "gbp_bn": 4.9, "note": "HO + MoJ total", "party": "LAB"}
+  ],
+  "blocks": [
+    {
+      "id": "oda",
+      "num": "01",
+      "title": "FOREIGN AID (ODA)",
+      "span": "1997–2025",
+      "cash_headline": "£254.9bn",
+      "cash_sub": "Cumulative net ODA (1997–2025, nominal)",
+      "cash_detail": "£2.1bn in 1997 → £15.4bn peak (2023) → £13.1bn (2025)",
+      "commit_headline": "0.7% → 0.5% → 0.3%",
+      "commit_sub": "GNI statutory target path (by 2027)",
+      "commit_detail": "0.7% met 2013–20 · Cut to 0.5% (2021) · Path to 0.3% (2027)",
+      "origin_ribbon": [
+        {"role": "DFID created", "who": "Blair 1997", "party": "LAB"},
+        {"role": "0.7% Law", "who": "Cameron 2015", "party": "CON"},
+        {"role": "Cut to 0.5%", "who": "Johnson 2021", "party": "CON"},
+        {"role": "Cut to 0.3%", "who": "Starmer 2025", "party": "LAB"}
+      ],
+      "overlap_badge": "INCLUDES IN-DONOR ASYLUM & ICF1–3",
+      "source": "FCDO Statistics on International Development; HoC Library"
+    },
+    {
+      "id": "asylum",
+      "num": "02",
+      "title": "ASYLUM SUPPORT & HOTELS",
+      "span": "2010–2029",
+      "cash_headline": "£4.7bn / £4.9bn",
+      "cash_sub": "Annual outturn: 2023/24 (HO) & 2024/25 (system)",
+      "cash_detail": "Under £1bn/yr in 2010–15 · Hotels peaked at £3.1bn (2023/24)",
+      "commit_headline": "£15.3bn",
+      "commit_sub": "10-year AASC contracts (2019–2029, NAO)",
+      "commit_detail": "Tripled from £4.5bn initial estimate due to backlog & hotels",
+      "origin_ribbon": [
+        {"role": "AASC signed", "who": "May/Johnson 2019", "party": "CON"},
+        {"role": "Hotel surge", "who": "Johnson/Sunak 2021–24", "party": "CON"},
+        {"role": "Closure target", "who": "Starmer 2024–26", "party": "LAB"}
+      ],
+      "overlap_badge": "YEAR-1 COSTS COUNT INSIDE ODA",
+      "source": "Home Office Annual Accounts; National Audit Office (NAO)"
+    },
+    {
+      "id": "ukraine",
+      "num": "03",
+      "title": "UKRAINE SUPPORT",
+      "span": "2022–2026",
+      "cash_headline": "£16.5bn",
+      "cash_sub": "Military support committed (incl. £2.26bn ERA loan)",
+      "cash_detail": "Equipment, training & ERA loan backed by frozen Russian assets",
+      "commit_headline": "£35.5bn",
+      "commit_sub": "Total pledged (military + non-military + guarantees)",
+      "commit_detail": "Includes World Bank loan guarantees & UK Export Finance capacity",
+      "origin_ribbon": [
+        {"role": "Launched", "who": "Johnson Feb 2022", "party": "CON"},
+        {"role": "Expanded", "who": "Sunak 2022–24", "party": "CON"},
+        {"role": "Continued", "who": "Starmer 2024–26", "party": "LAB"}
+      ],
+      "overlap_badge": "GUARANTEES ≠ IMMEDIATE CASH",
+      "source": "House of Commons Library; GOV.UK Factsheets"
+    },
+    {
+      "id": "eu_brexit",
+      "num": "04",
+      "title": "EU MEMBERSHIP & BREXIT BILL",
+      "span": "1997–2065",
+      "cash_headline": "~£145bn + £23.8bn",
+      "cash_sub": "Net EU contrib (1997–20) + Brexit paid to Dec 2023",
+      "cash_detail": "Public sector net ~£140–150bn (~£115–130bn incl. private receipts)",
+      "commit_headline": "£30.2bn",
+      "commit_sub": "Brexit settlement total (HMT est.; OBR ~£33–34bn)",
+      "commit_detail": "Unpaid EU commitments (~£20.5bn) + pensions to 2065 (~£7.5bn)",
+      "origin_ribbon": [
+        {"role": "EU member", "who": "Blair→May 1997–19", "party": "CROSS"},
+        {"role": "Exit agreed", "who": "May/Johnson 2017–20", "party": "CON"},
+        {"role": "Paid down", "who": "Sunak/Starmer 2022–26", "party": "CROSS"}
+      ],
+      "overlap_badge": "NET OF UK REBATE & RECEIPTS",
+      "source": "HM Treasury EU Finances; OBR; HoC Library CBP-7886"
+    },
+    {
+      "id": "chagos",
+      "num": "05",
+      "title": "CHAGOS ISLANDS TREATY",
+      "span": "99-Year Deal",
+      "cash_headline": "£101m / yr (NPV)",
+      "cash_sub": "Discounted annual avg (~£165m nominal base)",
+      "cash_detail": "Diego Garcia UK–US base lease + Mauritius support package",
+      "commit_headline": "£3.4bn NPV / £30–35bn",
+      "commit_sub": "Treasury NPV (2025/26 prices) vs. 99-yr nominal cash",
+      "commit_detail": "IFS & Full Fact: both valid—discounted value vs. raw 99-yr cash",
+      "origin_ribbon": [
+        {"role": "Talks opened", "who": "Sunak Nov 2022", "party": "CON"},
+        {"role": "Treaty signed", "who": "Starmer 2024–25", "party": "LAB"}
+      ],
+      "overlap_badge": "NPV vs. NOMINAL CASH GAP",
+      "source": "GOV.UK Explanatory Memorandum; HoC Library; Full Fact"
+    },
+    {
+      "id": "icf",
+      "num": "06",
+      "title": "INT'L CLIMATE FINANCE (ICF)",
+      "span": "2011–2029",
+      "cash_headline": "£17.4bn",
+      "cash_sub": "Delivered across ICF1–3 (2011–Mar 2026)",
+      "cash_detail": "£5.8bn (2011–21) + £11.6bn (2021–26, officially confirmed met)",
+      "commit_headline": "£12.7bn",
+      "commit_sub": "ICF4 window (2026–2029): £6bn ODA + £6.7bn non-ODA",
+      "commit_detail": "Shifts from 100% ODA to blended ODA + non-ODA climate finance",
+      "origin_ribbon": [
+        {"role": "Created ICF1", "who": "Cameron 2011", "party": "COAL"},
+        {"role": "Doubled ICF3", "who": "Johnson 2019", "party": "CON"},
+        {"role": "ICF4 blend", "who": "Starmer 2026", "party": "LAB"}
+      ],
+      "overlap_badge": "ICF1–3 SITS INSIDE ODA",
+      "source": "GOV.UK ICF Results; NAO; House of Commons Library"
+    }
+  ],
+  "scale_context": {
+    "tme_2024_25_bn": 1290.3,
+    "tme_2025_26_bn": 1365.6,
+    "tme_gdp_pct": 44.3,
+    "asylum_share_of_tme_pct": 0.3,
+    "oda_share_of_tme_pct": 1.0,
+    "note": "HM Treasury PESA: Total UK public spending is £1.29tn (2024–25) / £1.37tn (2025–26). Direct asylum support is ~0.3% of total public spending; ODA is ~1.0%."
+  }
+}

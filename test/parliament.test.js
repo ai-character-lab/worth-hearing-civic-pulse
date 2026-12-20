@@ -11,6 +11,7 @@ import {
   buildCivicPulse,
 } from "../src/parliament.js";
 import worker from "../src/worker.js";
+import { parseYouTubeFeed } from "../src/youtube.js";
 
 test("classifyTopics assigns accurate UK civic tags", () => {
   assert.deepEqual(classifyTopics("Finance Bill Committee: New Clause 24"), ["Economy & Tax"]);
@@ -142,4 +143,50 @@ test("Cloudflare Worker /api/health returns 200 OK JSON", async () => {
   const body = await res.json();
   assert.equal(body.ok, true);
   assert.equal(body.runtime, "cloudflare-workers");
+});
+
+test("parseYouTubeFeed extracts Shorts and 16:9 videos cleanly", () => {
+  const sampleXml = `<?xml version="1.0" encoding="UTF-8"?>
+  <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/">
+    <entry>
+      <yt:videoId>m5bTsSb8oj4</yt:videoId>
+      <title>Defence Spend &amp; NATO #Shorts</title>
+      <link rel="alternate" href="https://www.youtube.com/shorts/m5bTsSb8oj4"/>
+      <published>2026-12-17T12:32:04+00:00</published>
+      <media:group>
+        <media:thumbnail url="https://i2.ytimg.com/vi/m5bTsSb8oj4/hqdefault.jpg"/>
+        <media:statistics views="1025"/>
+      </media:group>
+    </entry>
+    <entry>
+      <yt:videoId>abc123XYZ99</yt:videoId>
+      <title>Full Commons Debate: Energy &amp; Bills</title>
+      <link rel="alternate" href="https://www.youtube.com/watch?v=abc123XYZ99"/>
+      <published>2026-12-16T18:30:00+00:00</published>
+      <media:group>
+        <media:thumbnail url="https://i2.ytimg.com/vi/abc123XYZ99/hqdefault.jpg"/>
+        <media:statistics views="4200"/>
+      </media:group>
+    </entry>
+  </feed>`;
+  const videos = parseYouTubeFeed(sampleXml, 6);
+  assert.equal(videos.length, 2);
+  assert.equal(videos[0].id, "m5bTsSb8oj4");
+  assert.equal(videos[0].title, "Defence Spend & NATO #Shorts");
+  assert.equal(videos[0].isShort, true);
+  assert.equal(videos[0].views, 1025);
+  assert.equal(videos[1].isShort, false);
+  assert.equal(videos[1].views, 4200);
+});
+
+test("Cloudflare Worker preserves QR query params on /cabinet/ -> / redirect", async () => {
+  const res = await worker.fetch(new Request("https://worthhearing.co.uk/cabinet/?mp=4514"), {}, {});
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("Location"), "https://worthhearing.co.uk/?mp=4514");
+});
+
+test("Cloudflare Worker redirects pulse.worthhearing.co.uk/ to /pulse/", async () => {
+  const res = await worker.fetch(new Request("https://pulse.worthhearing.co.uk/"), {}, {});
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("Location"), "https://worthhearing.co.uk/pulse/");
 });

@@ -396,13 +396,13 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
   renderFeed();
 });
 
-document.getElementById("refreshBtn").addEventListener("click", () => loadPulse(true));
+document.getElementById("refreshBtn")?.addEventListener("click", () => loadPulse(true));
 
-document.getElementById("themeToggle").addEventListener("click", (e) => {
+document.getElementById("themeToggle")?.addEventListener("click", (e) => {
   const html = document.documentElement;
-  const next = html.dataset.theme === "paper" ? "slate" : "paper";
+  const next = html.dataset.theme === "light" ? "dark" : "light";
   html.dataset.theme = next;
-  e.target.textContent = next === "paper" ? "Slate Mode" : "Paper Mode";
+  e.target.textContent = next === "light" ? "Dark" : "Light";
 });
 
 document.getElementById("feedGrid").addEventListener("click", async (e) => {
@@ -440,8 +440,8 @@ document.getElementById("pubModal").addEventListener("click", (e) => {
 const aboutModal = document.getElementById("aboutModal");
 function openAbout() { aboutModal.classList.remove("hidden"); }
 function closeAbout() { aboutModal.classList.add("hidden"); }
-document.getElementById("aboutBtn").addEventListener("click", openAbout);
-document.getElementById("footerAboutBtn").addEventListener("click", openAbout);
+document.getElementById("aboutBtn")?.addEventListener("click", openAbout);
+document.getElementById("footerAboutBtn")?.addEventListener("click", openAbout);
 document.getElementById("aboutModalClose").addEventListener("click", closeAbout);
 aboutModal.addEventListener("click", (e) => {
   if (e.target.id === "aboutModal") closeAbout();

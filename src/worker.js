@@ -1,6 +1,8 @@
 import { buildCivicPulse, fetchBillPublications } from "./parliament.js";
+import { parseYouTubeFeed, YOUTUBE_FEED_URL, YOUTUBE_CHANNEL_URL } from "./youtube.js";
 
 const CACHE_TTL_SECONDS = 300; // 5-minute edge cache
+const VIDEO_CACHE_TTL_SECONDS = 1800; // 30-minute edge cache
 
 function jsonResponse(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
@@ -29,6 +31,32 @@ export default {
       });
     }
 
+    // Legacy subdomain redirect: pulse.worthhearing.co.uk/ -> worthhearing.co.uk/pulse/
+    if (url.hostname === "pulse.worthhearing.co.uk" && (url.pathname === "/" || url.pathname === "")) {
+      return Response.redirect(`https://worthhearing.co.uk/pulse/${url.search}`, 301);
+    }
+
+    // Canonical 301: www -> apex and http -> https in a single hop
+    if (
+      url.hostname === "www.worthhearing.co.uk" ||
+      (url.hostname === "worthhearing.co.uk" && url.protocol === "http:")
+    ) {
+      const target = new URL(request.url);
+      target.protocol = "https:";
+      target.hostname = "worthhearing.co.uk";
+      return Response.redirect(target.toString(), 301);
+    }
+    if (url.hostname === "pulse.worthhearing.co.uk" && url.protocol === "http:") {
+      const target = new URL(request.url);
+      target.protocol = "https:";
+      return Response.redirect(target.toString(), 301);
+    }
+
+    // Backward-compatible redirect: /cabinet/ -> / (preserving ?mp= and ?a=&b= QR deep-links)
+    if (url.pathname === "/cabinet" || url.pathname === "/cabinet/" || url.pathname === "/cabinet/index.html") {
+      return Response.redirect(`${url.origin}/${url.search}`, 301);
+    }
+
     if (url.pathname === "/api/health") {
       return jsonResponse({
         ok: true,
@@ -36,6 +64,59 @@ export default {
         runtime: "cloudflare-workers",
         timestamp: new Date().toISOString(),
       });
+    }
+
+    if (url.pathname === "/api/videos") {
+      const bypass = url.searchParams.get("refresh") === "1";
+      const cacheKey = new Request(`${url.origin}/api/videos`, { method: "GET" });
+      const cache = typeof caches !== "undefined" ? caches.default : null;
+
+      if (!bypass && cache) {
+        const cached = await cache.match(cacheKey);
+        if (cached) {
+          const hit = new Response(cached.body, cached);
+          hit.headers.set("X-Videos-Cache", "HIT");
+          return hit;
+        }
+      }
+
+      try {
+        const r = await fetch(YOUTUBE_FEED_URL, {
+          headers: { "User-Agent": "WorthHearingWeb/1.0 (+https://worthhearing.co.uk)" },
+        });
+        if (!r.ok) throw new Error(`YouTube RSS HTTP ${r.status}`);
+        const xml = await r.text();
+        const videos = parseYouTubeFeed(xml, 8);
+        const res = jsonResponse(
+          {
+            updatedAt: new Date().toISOString(),
+            channelUrl: YOUTUBE_CHANNEL_URL,
+            count: videos.length,
+            videos,
+          },
+          200,
+          {
+            "Cache-Control": `public, max-age=${VIDEO_CACHE_TTL_SECONDS}`,
+            "X-Videos-Cache": bypass ? "BYPASS" : "MISS",
+          }
+        );
+        if (cache && ctx?.waitUntil) {
+          ctx.waitUntil(cache.put(cacheKey, res.clone()));
+        }
+        return res;
+      } catch (err) {
+        return jsonResponse(
+          {
+            updatedAt: new Date().toISOString(),
+            channelUrl: YOUTUBE_CHANNEL_URL,
+            count: 0,
+            videos: [],
+            error: err.message || "YouTube feed unavailable",
+          },
+          200,
+          { "Cache-Control": "public, max-age=120" }
+        );
+      }
     }
 
     if (url.pathname === "/api/pulse") {
@@ -73,6 +154,162 @@ export default {
         });
       } catch (err) {
         return jsonResponse({ error: err.message || "Failed to fetch publications" }, 502);
+      }
+    }
+
+    if (url.pathname === "/api/cabinet") {
+      try {
+        const r = await fetch("https://members-api.parliament.uk/api/Posts/GovernmentPosts?skip=0&take=50");
+        const raw = await r.json();
+        const items = Array.isArray(raw) ? raw : (raw.items || raw.value || []);
+        const ministers = items
+          .map((it) => {
+            const v = it.value || it;
+            const holder = (v.postHolders || [])[0]?.member?.value;
+            if (!holder) return null;
+            return {
+              postId: v.id,
+              role: v.name,
+              shortRole: v.hansardName || v.name,
+              id: holder.id,
+              name: holder.nameDisplayAs,
+              party: holder.latestParty?.abbreviation || holder.latestParty?.name || "Lab",
+              partyColor: holder.latestParty?.backgroundColour ? `#${holder.latestParty.backgroundColour}` : "#E4003B",
+              seat: holder.latestHouseMembership?.membershipFrom || "",
+              seatId: holder.latestHouseMembership?.membershipFromId || null,
+              thumb: holder.thumbnailUrl || "",
+            };
+          })
+          .filter(Boolean);
+        return jsonResponse({ updatedAt: new Date().toISOString(), count: ministers.length, ministers }, 200, {
+          "Cache-Control": "public, max-age=3600",
+        });
+      } catch (err) {
+        return jsonResponse({ error: err.message || "Cabinet fetch failed" }, 502);
+      }
+    }
+
+    const mpMatch = url.pathname.match(/^\/api\/mp\/(\d+)$/);
+    if (mpMatch) {
+      const id = mpMatch[1];
+      try {
+        const [mRes, vRes, iRes] = await Promise.all([
+          fetch(`https://members-api.parliament.uk/api/Members/${id}`).then((r) => r.json()).catch(() => null),
+          fetch(`https://commonsvotes-api.parliament.uk/data/divisions.json/membervoting?queryParameters.memberId=${id}&queryParameters.take=12`).then((r) => r.json()).catch(() => []),
+          fetch(`https://interests-api.parliament.uk/api/v1/Interests?MemberId=${id}&Take=8`).then((r) => r.json()).catch(() => null),
+        ]);
+        const mv = mRes?.value || {};
+        const seatId = mv.latestHouseMembership?.membershipFromId;
+        let election = null;
+        if (seatId) {
+          const eRes = await fetch(`https://members-api.parliament.uk/api/Location/Constituency/${seatId}/ElectionResult/Latest`).then((r) => r.json()).catch(() => null);
+          const ev = eRes?.value;
+          if (ev) {
+            const totalVotes = (ev.candidates || []).reduce((a, c) => a + (c.votes || 0), 0);
+            const candidates = (ev.candidates || [])
+              .slice()
+              .sort((a, b) => (b.votes || 0) - (a.votes || 0))
+              .slice(0, 5)
+              .map((c) => ({
+                name: c.name || "",
+                party: c.party?.abbreviation || c.party?.name || "Ind",
+                partyName: c.party?.name || "Independent",
+                color: c.party?.backgroundColour ? `#${c.party.backgroundColour}` : "#64748B",
+                votes: c.votes || 0,
+                pct: totalVotes > 0 ? Number(((c.votes / totalVotes) * 100).toFixed(1)) : Number(((c.voteShare || 0) * 100).toFixed(1)),
+              }));
+            election = {
+              title: ev.electionTitle || "2024 General Election",
+              result: ev.result || "",
+              majority: ev.majority ?? null,
+              turnout: ev.turnout ?? null,
+              electorate: ev.electorate ?? null,
+              turnoutPct: ev.electorate > 0 ? Number(((ev.turnout / ev.electorate) * 100).toFixed(1)) : null,
+              runnerUp: candidates[1]?.partyName || null,
+              candidates,
+            };
+          }
+        }
+        const votes = (Array.isArray(vRes) ? vRes : []).map((v) => ({
+          id: v.PublishedDivision?.DivisionId,
+          title: v.PublishedDivision?.Title || "Division",
+          date: String(v.PublishedDivision?.Date || "").slice(0, 10),
+          aye: Boolean(v.MemberVotedAye),
+          ayeCount: v.PublishedDivision?.AyeCount ?? 0,
+          noCount: v.PublishedDivision?.NoCount ?? 0,
+        }));
+        const interests = {
+          total: Number(iRes?.totalResults ?? 0),
+          items: (iRes?.items || []).map((it) => ({
+            category: it.category?.name || "Registered Interest",
+            summary: it.summary || "",
+          })),
+        };
+        return jsonResponse({
+          id: mv.id || Number(id),
+          name: mv.nameDisplayAs || "",
+          party: mv.latestParty?.name || "",
+          partyAbbr: mv.latestParty?.abbreviation || "",
+          partyColor: mv.latestParty?.backgroundColour ? `#${mv.latestParty.backgroundColour}` : "#64748B",
+          seat: mv.latestHouseMembership?.membershipFrom || "",
+          thumb: mv.thumbnailUrl || "",
+          election,
+          votes,
+          interests,
+        }, 200, { "Cache-Control": "public, max-age=1800" });
+      } catch (err) {
+        return jsonResponse({ error: err.message || "MP fetch failed" }, 502);
+      }
+    }
+
+    if (url.pathname === "/api/compare") {
+      const a = url.searchParams.get("a");
+      const b = url.searchParams.get("b");
+      if (!a || !b || !/^\d+$/.test(a) || !/^\d+$/.test(b)) {
+        return jsonResponse({ error: "Provide numeric ?a=<id>&b=<id>" }, 400);
+      }
+      try {
+        const [vA, vB, iA, iB] = await Promise.all([
+          fetch(`https://commonsvotes-api.parliament.uk/data/divisions.json/membervoting?queryParameters.memberId=${a}&queryParameters.take=30`).then((r) => r.json()).catch(() => []),
+          fetch(`https://commonsvotes-api.parliament.uk/data/divisions.json/membervoting?queryParameters.memberId=${b}&queryParameters.take=30`).then((r) => r.json()).catch(() => []),
+          fetch(`https://interests-api.parliament.uk/api/v1/Interests?MemberId=${a}&Take=1`).then((r) => r.json()).catch(() => null),
+          fetch(`https://interests-api.parliament.uk/api/v1/Interests?MemberId=${b}&Take=1`).then((r) => r.json()).catch(() => null),
+        ]);
+        const mapA = new Map();
+        for (const v of Array.isArray(vA) ? vA : []) {
+          const did = v.PublishedDivision?.DivisionId;
+          if (did != null) mapA.set(did, v);
+        }
+        const shared = [];
+        let agreed = 0;
+        for (const v of Array.isArray(vB) ? vB : []) {
+          const did = v.PublishedDivision?.DivisionId;
+          if (did != null && mapA.has(did)) {
+            const va = mapA.get(did);
+            const same = Boolean(va.MemberVotedAye) === Boolean(v.MemberVotedAye);
+            if (same) agreed++;
+            shared.push({
+              id: did,
+              title: v.PublishedDivision?.Title || "Division",
+              date: String(v.PublishedDivision?.Date || "").slice(0, 10),
+              aAye: Boolean(va.MemberVotedAye),
+              bAye: Boolean(v.MemberVotedAye),
+              agreed: same,
+            });
+          }
+        }
+        return jsonResponse({
+          a: Number(a),
+          b: Number(b),
+          sharedCount: shared.length,
+          agreedCount: agreed,
+          agreePct: shared.length > 0 ? Math.round((agreed / shared.length) * 100) : null,
+          interestsA: Number(iA?.totalResults ?? 0),
+          interestsB: Number(iB?.totalResults ?? 0),
+          shared: shared.slice(0, 15),
+        }, 200, { "Cache-Control": "public, max-age=1800" });
+      } catch (err) {
+        return jsonResponse({ error: err.message || "Compare failed" }, 502);
       }
     }
 

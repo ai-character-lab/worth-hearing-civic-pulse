@@ -3,22 +3,28 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCivicPulse, fetchBillPublications } from "./parliament.js";
+import { parseYouTubeFeed, YOUTUBE_FEED_URL, YOUTUBE_CHANNEL_URL } from "./youtube.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, "../public");
 const PORT = Number(process.env.PORT || 8080);
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const VIDEO_CACHE_TTL_MS = 30 * 60 * 1000;
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
   ".json": "application/json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".ico": "image/x-icon",
 };
 
 let pulseCache = { expiresAt: 0, payload: null };
+let videoCache = { expiresAt: 0, payload: null };
 
 function sendJson(res, status, data, extraHeaders = {}) {
   res.writeHead(status, {
@@ -80,9 +86,36 @@ export async function handleRequest(req, res) {
     return;
   }
 
-  const relPath = url.pathname === "/" ? "/index.html" : url.pathname;
+  if (url.pathname === "/cabinet" || url.pathname === "/cabinet/" || url.pathname === "/cabinet/index.html") {
+    res.writeHead(301, { Location: `/${url.search}` });
+    res.end();
+    return;
+  }
+
+  if (url.pathname === "/api/videos") {
+    const bypass = url.searchParams.get("refresh") === "1";
+    const now = Date.now();
+    if (!bypass && videoCache.payload && videoCache.expiresAt > now) {
+      sendJson(res, 200, videoCache.payload, { "X-Videos-Cache": "HIT" });
+      return;
+    }
+    try {
+      const r = await fetch(YOUTUBE_FEED_URL);
+      if (!r.ok) throw new Error(`YouTube RSS HTTP ${r.status}`);
+      const videos = parseYouTubeFeed(await r.text(), 8);
+      const payload = { updatedAt: new Date().toISOString(), channelUrl: YOUTUBE_CHANNEL_URL, count: videos.length, videos };
+      videoCache = { expiresAt: now + VIDEO_CACHE_TTL_MS, payload };
+      sendJson(res, 200, payload, { "Cache-Control": "public, max-age=1800", "X-Videos-Cache": "MISS" });
+    } catch (err) {
+      sendJson(res, 200, { updatedAt: new Date().toISOString(), channelUrl: YOUTUBE_CHANNEL_URL, count: 0, videos: [], error: err.message });
+    }
+    return;
+  }
+
+  let relPath = url.pathname === "/" ? "/index.html" : url.pathname;
+  if (relPath.endsWith("/")) relPath += "index.html";
   const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, "");
-  const fullPath = path.join(PUBLIC_DIR, safePath);
+  let fullPath = path.join(PUBLIC_DIR, safePath);
   if (!fullPath.startsWith(PUBLIC_DIR)) {
     res.writeHead(403);
     res.end("Forbidden");
@@ -90,6 +123,8 @@ export async function handleRequest(req, res) {
   }
 
   try {
+    const stat = await fs.stat(fullPath).catch(() => null);
+    if (stat?.isDirectory()) fullPath = path.join(fullPath, "index.html");
     const body = await fs.readFile(fullPath);
     const ext = path.extname(fullPath).toLowerCase();
     res.writeHead(200, {

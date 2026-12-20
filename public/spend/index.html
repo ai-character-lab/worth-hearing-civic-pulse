@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="c1">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,8 +22,10 @@
   <meta name="twitter:description" content="£3.79bn across 428,512 live 2026/27 £500+ supplier payments in 10 English councils. Explore the receipts & respond before 8 Feb 2027." />
   <meta name="twitter:image" content="https://worthhearing.co.uk/og-spend.png" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Dataset","name":"Worth Hearing 10-Council Spend Spotlight (FY 2026/27 YTD)","url":"https://worthhearing.co.uk/spend/","description":"Audited FY 2026/27 £500+ supplier payments across 10 English councils (2 per tier) reconciled to £0.00 against 46 official Local Government Transparency Code CSVs.","creator":{"@type":"Organization","name":"Worth Hearing","url":"https://worthhearing.co.uk/","sameAs":["https://www.youtube.com/@worthhearing_official","https://www.tiktok.com/@worthhearingofficial","https://www.instagram.com/worthhearingofficial/","https://x.com/worthhearinguk","https://www.facebook.com/people/Worth-Hearing/61597196006540/"]}}
+  {"@context":"https://schema.org","@type":"Dataset","name":"Worth Hearing 10-Council Spend Spotlight (FY 2026/27 YTD)","url":"https://worthhearing.co.uk/spend/","description":"Audited FY 2026/27 £500+ supplier payments across 10 English councils (2 per tier) reconciled to £0.00 against 46 official Local Government Transparency Code CSVs.","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Worth Hearing","url":"https://worthhearing.co.uk/","sameAs":["https://www.youtube.com/@worthhearing_official","https://www.tiktok.com/@worthhearingofficial","https://www.instagram.com/worthhearingofficial/","https://x.com/worthhearinguk","https://www.facebook.com/people/Worth-Hearing/61597196006540/"]}}
   </script>
+  <script>(function(){try{var t=localStorage.getItem("wh-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="stylesheet" href="/site-nav.css" />
   <style>
     :root {
       --bg: #111318;
@@ -40,6 +42,7 @@
       --mono: "SF Mono", Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
     }
+    html[data-theme="light"],
     html[data-theme="civic"] {
       --bg: #F6F3EC;
       --surface: #FFFFFF;
@@ -175,21 +178,8 @@
   </style>
 </head>
 <body>
-  <div class="stripe"></div>
+  <div id="wh-site-header" data-active="spend" data-subtitle="COUNCIL SPEND SPOTLIGHT · FY 2026/27"></div>
   <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="brand-mark"></div>
-        <div>
-          <h1 id="brandTitle">WORTH HEARING</h1>
-          <p id="brandSub">COUNCIL SPEND SPOTLIGHT · FY 2026/27 AUDIT</p>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/" style="text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700">← Civic Pulse</a><div class="theme-toggle" role="group" aria-label="Theme switcher">
-        <button class="theme-btn active" data-set-theme="c1">Dark</button>
-        <button class="theme-btn" data-set-theme="civic">Light</button>
-      </div></div>
-    </header>
 
     <div class="hero">
       <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px">
@@ -272,20 +262,10 @@
       <a class="btn" href="https://www.gov.uk/government/consultations/proposal-to-abolish-the-local-government-transparency-code" target="_blank" rel="noopener">Open GOV.UK Consultation →</a>
     </div>
 
-    <footer>
-      <div style="max-width:740px">
-        Data pulled 5 Dec 2026 directly from official council open-data portals (Stockport, Calderdale, Devon, Suffolk, Bristol, York, Camden, Barnet, Rushmoor, Uttlesford) and MHCLG Revenue Expenditure statistics. Every council total reconciled to £0.00 against raw CSVs.
-      </div>
-      <nav class="footer-socials" aria-label="Follow Worth Hearing">
-        <a href="https://www.youtube.com/@worthhearing_official" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.tiktok.com/@worthhearingofficial" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.instagram.com/worthhearingofficial/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://x.com/worthhearinguk" target="_blank" rel="noopener">X</a>
-        <a href="https://www.facebook.com/people/Worth-Hearing/61597196006540/" target="_blank" rel="noopener">Facebook</a>
-      </nav>
-    </footer>
   </div>
 
+  <div id="wh-site-footer" data-sources="Official FY 2026/27 £500+ CSVs (Stockport, Calderdale, Devon, Suffolk, Bristol, York, Camden, Barnet, Rushmoor, Uttlesford) · MHCLG Revenue Expenditure"></div>
+  <script src="/site-nav.js"></script>
   <script>
     const fmtM = (n) => n >= 1e9 ? `£${(n / 1e9).toFixed(2)}bn` : `£${(n / 1e6).toFixed(1)}m`;
     const fmtGBP = (n) => "£" + Number(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
