@@ -6,6 +6,7 @@
     { key: "pulse", label: "Civic Pulse", href: "/pulse/", desc: "Live Commons & Lords votes, Bills & petitions" },
     { key: "spend", label: "Council Spend", href: "/spend/", desc: "£3.79bn audited 2026/27 council £500+ receipts" },
     { key: "uk-bill", label: "UK Bill", href: "/uk-bill/", desc: "Blair to Starmer cash vs. multi-year pledges" },
+    { key: "grid-curtailment", label: "Grid Costs", href: "/tools/grid-curtailment/", desc: "Why UK bills pay wind farms to switch off (£1.46bn+)" },
     { key: "videos", label: "Videos", href: "/#videos", desc: "Latest Worth Hearing YouTube clips & explainers" },
   ];
 
@@ -141,6 +142,7 @@
               <a href="/pulse/">Civic Pulse</a>
               <a href="/spend/">Council Spend</a>
               <a href="/uk-bill/">UK Bill</a>
+              <a href="/tools/grid-curtailment/">Grid Costs</a>
               <a href="/#videos">YouTube Videos</a>
             </nav>
             <p class="wh-footer-meta">

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Your Bill Pays Wind Farms to Switch Off | Worth Hearing</title>
+  <meta name="description" content="Every UK household helps pay Scottish turbines to turn down while gas burns closer to England's demand centres — roughly £52 a year at 2025 levels. Test new cables and pricing rules." />
+  <link rel="canonical" href="https://worthhearing.co.uk/tools/grid-curtailment/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#111318" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Worth Hearing" />
+  <meta property="og:title" content="Why Your Bill Pays Wind Farms to Switch Off" />
+  <meta property="og:description" content="Interactive household-bills explorer covering GB grid constraints (~£1.46bn in 2025, >£2.2bn late 2026 YTD), EGL1/EGL2 subsea cables, and DESNZ's REMA decision." />
+  <meta property="og:url" content="https://worthhearing.co.uk/tools/grid-curtailment/" />
+  <meta property="og:image" content="https://worthhearing.co.uk/og-uk-bill.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@worthhearinguk" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GB Grid Curtailment & Household Bills Explorer","url":"https://worthhearing.co.uk/tools/grid-curtailment/","applicationCategory":"CivicUtility","description":"Interactive UK household-bills explainer covering Great Britain electricity transmission constraints across Scotland's B4 and B6 boundaries, Eastern Green Link subsea cables, and REMA pricing decisions.","publisher":{"@type":"Organization","name":"Worth Hearing","url":"https://worthhearing.co.uk/"}}</script>
+  <script>(function(){try{var t=localStorage.getItem("wh-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="stylesheet" href="/site-nav.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="wh-site-header" data-active="grid-curtailment" data-subtitle="HOUSEHOLD BILLS &amp; GRID DATA" data-default-theme="dark"></div>
+
+  <main class="gc-shell">
+    <div class="gc-live-strip" aria-label="Current grid conditions">
+      <span class="gc-status-pill" id="telemetry-badge" data-mode="offline">
+        <span class="gc-status-dot" aria-hidden="true"></span>
+        <span id="telemetry-mode-text">SNAPSHOT</span>
+      </span>
+      <span class="gc-live-text" id="telemetry-line">Scotland wind 84% · GB wind 65% · 57 gCO₂/kWh</span>
+      <button type="button" class="gc-refresh-btn" id="telemetry-refresh" aria-label="Refresh live grid data">Refresh</button>
+    </div>
+
+    <div class="gc-hero">
+      <p class="gc-kicker">WORTH HEARING · HOUSEHOLD BILLS TOOL</p>
+      <h1>Why Your Bill Pays Wind Farms to Switch Off</h1>
+      <p class="gc-lead">
+        Every UK household helps pay Scottish turbines to stop spinning while gas burns closer to England’s demand centres — roughly £52 a year at 2025 levels, with new subsea cables still years away.
+      </p>
+    </div>
+
+    <section class="gc-panel" aria-labelledby="stage-heading">
+      <div class="gc-stage-head">
+        <div>
+          <h2 id="stage-heading">1. See the Bottleneck</h2>
+          <p class="gc-section-sub">Pick a scenario to animate the grid flow and update the estimated bill.</p>
+        </div>
+        <button type="button" class="gc-toggle-btn" id="motion-toggle" aria-pressed="true">Pause flow</button>
+      </div>
+
+      <div class="gc-scenario-bar" id="scenario-bar" role="group" aria-label="Start here scenarios"></div>
+
+      <div class="gc-stage-grid">
+        <div class="gc-map-col">
+          <div class="gc-map-stage" id="map-stage">
+            <svg id="gb-map-svg" class="gc-map-svg" viewBox="0 0 420 560" role="img" aria-label="Schematic Great Britain electricity map showing Scotland's B4 and B6 congestion boundaries, onshore corridors, Western HVDC Link, and Eastern Green Link 1 and 2 subsea cables.">
+              <g class="map-grid-lines" aria-hidden="true">
+                <line x1="20" y1="140" x2="400" y2="140"></line>
+                <line x1="20" y1="250" x2="400" y2="250"></line>
+                <line x1="20" y1="360" x2="400" y2="360"></line>
+                <line x1="20" y1="470" x2="400" y2="470"></line>
+              </g>
+              <g class="map-land" aria-hidden="true">
+                <path id="path-shetland"></path>
+                <path id="path-orkney"></path>
+                <path id="path-hebrides"></path>
+                <path id="path-scotland" class="land-scotland"></path>
+                <path id="path-engwales" class="land-engwales"></path>
+              </g>
+              <g id="map-corridors"></g>
+              <g id="map-boundaries">
+                <path id="line-b4" class="boundary-line"></path>
+                <path id="line-b6" class="boundary-line boundary-b6"></path>
+                <g class="boundary-tag" transform="translate(22, 134)">
+                  <rect x="0" y="0" width="76" height="22" rx="2"></rect>
+                  <text x="8" y="15">B4 BOUNDARY</text>
+                </g>
+                <g class="boundary-tag tag-b6" transform="translate(22, 244)">
+                  <rect x="0" y="0" width="84" height="22" rx="2"></rect>
+                  <text x="8" y="15">B6 BOTTLENECK</text>
+                </g>
+              </g>
+              <g id="map-nodes"></g>
+            </svg>
+            <canvas id="flow-canvas" class="gc-flow-canvas" aria-hidden="true"></canvas>
+          </div>
+          <div class="gc-map-legend" aria-label="Map legend">
+            <span class="gc-legend-item"><i class="swatch swatch-wind"></i> Wind flow</span>
+            <span class="gc-legend-item"><i class="swatch swatch-curtail"></i> Curtailed wind</span>
+            <span class="gc-legend-item"><i class="swatch swatch-gas"></i> South gas replacement</span>
+            <span class="gc-legend-item"><i class="swatch swatch-egl"></i> EGL1 / EGL2 cables</span>
+          </div>
+        </div>
+
+        <div class="gc-outcome-col">
+          <div class="gc-hero-metrics" aria-live="polite">
+            <div class="gc-hero-card gc-hero-card--primary">
+              <span class="gc-hero-label">Estimated Annual Curtailment Cost</span>
+              <strong class="gc-hero-value" id="res-cost">£1.46bn</strong>
+              <span class="gc-hero-sub" id="res-delta">Matches 2025 outturn (~£1.46bn)</span>
+              <span class="gc-hero-detail" id="res-flow-note">6.5 GW flows south · 3.1 GW curtailed behind B6</span>
+            </div>
+
+            <div class="gc-hero-card">
+              <span class="gc-hero-label">GB Household Bill Share</span>
+              <strong class="gc-hero-value" id="res-bill">£52.14 / yr</strong>
+              <span class="gc-hero-sub">Across ~28m GB households</span>
+              <span class="gc-hero-detail" id="res-saving-line">Same as 2025 baseline outturn</span>
+            </div>
+          </div>
+
+          <div class="gc-quick-facts">
+            <span>2026 YTD curtailment: <strong>&gt;£2.2bn</strong></span>
+            <button type="button" class="gc-src-chip" data-source-id="neso-bm">SRC 01</button>
+            <span aria-hidden="true">·</span>
+            <span>Subsea build: <strong>4 GW / ~£6.8bn</strong></span>
+            <button type="button" class="gc-src-chip" data-source-id="egl-projects">SRC 04</button>
+          </div>
+
+          <details class="gc-disclosure">
+            <summary>Fine-tune wind, cables &amp; pricing</summary>
+            <div class="gc-disclosure-body">
+              <div class="gc-control-group">
+                <div class="gc-control-header">
+                  <label for="wind-slider">Scottish Wind Output</label>
+                  <output id="wind-output" for="wind-slider" class="gc-mono-val">13.0 GW</output>
+                </div>
+                <input type="range" id="wind-slider" class="gc-range" min="2" max="20" step="0.5" value="13" />
+                <div class="gc-range-scale" aria-hidden="true">
+                  <span>2 GW</span>
+                  <span>Low (6.5 GW)</span>
+                  <span>2025 Ref (13 GW)</span>
+                  <span>20 GW</span>
+                </div>
+              </div>
+
+              <div class="gc-control-group">
+                <div class="gc-control-header">
+                  <label for="b6-slider">B6 Transfer Capacity</label>
+                  <output id="b6-output" for="b6-slider" class="gc-mono-val">Baseline (6.5 GW)</output>
+                </div>
+                <input type="range" id="b6-slider" class="gc-range" min="0" max="3" step="1" value="0" />
+                <div class="gc-b6-stops" role="group" aria-label="Select B6 capacity tier" id="b6-stops"></div>
+              </div>
+
+              <fieldset class="gc-fieldset">
+                <legend>Wholesale Market Model</legend>
+                <div class="gc-segmented" role="radiogroup" aria-label="Market pricing model">
+                  <label class="gc-seg-option">
+                    <input type="radio" name="market-model" value="national" checked />
+                    <span>
+                      <strong>Reformed National</strong>
+                      <small>DESNZ July 2025 decision</small>
+                    </span>
+                  </label>
+                  <label class="gc-seg-option">
+                    <input type="radio" name="market-model" value="zonal" />
+                    <span>
+                      <strong>Zonal Discount</strong>
+                      <small>Illustrative regional signal</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+          </details>
+
+          <details class="gc-disclosure">
+            <summary>How we calculate this</summary>
+            <div class="gc-disclosure-body">
+              <div class="gc-formula-rows" id="formula-rows"></div>
+              <p class="gc-formula-disclaimer">
+                Illustrative steady-state model calibrated to NESO 2025 constraints (~£1.46bn), NESO ETYS B6 transfer capacity (~6.5 GW midpoint), and ~28m GB households. Actual annual balancing depends on wind-hour profiles, gas spreads, and planned outages.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="gc-panel" aria-labelledby="timeline-heading">
+      <div class="gc-stage-head">
+        <div>
+          <h2 id="timeline-heading">2. How the Bill Grew (2018–2030)</h2>
+          <p class="gc-section-sub">Click any bar or marker to inspect that year and its primary source.</p>
+        </div>
+      </div>
+
+      <div class="gc-chart-wrap">
+        <svg id="timeline-chart" class="gc-timeline-chart" viewBox="0 0 900 186" role="img" aria-label="Verified GB grid constraint cost milestones from 2018-19 at 0.6 billion pounds to 2025 at 1.46 billion, 2025-26 at 1.9 billion, late 2026 YTD over 2.2 billion, and NAO 2030 delay ceiling up to 7.8 billion pounds."></svg>
+      </div>
+
+      <div class="gc-timeline-ticks" id="timeline-ticks" role="group" aria-label="Jump to milestone year"></div>
+
+      <div class="gc-milestone-card" aria-live="polite">
+        <div class="gc-milestone-main">
+          <div class="gc-milestone-meta">
+            <span class="gc-ms-year" id="ms-year">2025</span>
+            <span class="gc-ms-badge" id="ms-badge">Measured Outturn</span>
+          </div>
+          <h3 id="ms-headline">Calendar year 2025 constraints reach ~£1.46bn</h3>
+          <p id="ms-summary"></p>
+          <div class="gc-ms-sources" id="ms-sources"></div>
+        </div>
+        <div class="gc-milestone-kpis">
+          <div class="gc-ms-kpi">
+            <span id="ms-kpi-a-label">2025 Constraints</span>
+            <strong id="ms-kpi-a-val">~£1.46bn</strong>
+            <small id="ms-kpi-a-sub">NESO calendar-year data</small>
+          </div>
+          <div class="gc-ms-kpi">
+            <span id="ms-kpi-b-label">Scottish Share</span>
+            <strong id="ms-kpi-b-val">&gt;98%</strong>
+            <small id="ms-kpi-b-sub">Curtailed behind B4 / B6</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gc-panel" aria-labelledby="actions-heading">
+      <h2 id="actions-heading">3. Where Decisions Sit</h2>
+      <p class="gc-section-sub">Two parliaments hold different parts of the problem: pricing rules at Westminster, planning consents in Scotland.</p>
+      <div class="gc-action-grid" id="action-grid"></div>
+
+      <details class="gc-disclosure gc-sources-disclosure">
+        <summary>All primary sources &amp; citations (8 records)</summary>
+        <div class="gc-disclosure-body">
+          <ul class="gc-source-list" id="source-list"></ul>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <div id="wh-site-footer" data-sources="NESO · NAO · DESNZ · UK &amp; Scottish Parliament Open Data (OPL v3.0)"></div>
+
+  <dialog id="evidence-drawer" class="gc-drawer" closedby="any" aria-labelledby="drawer-title">
+    <div class="gc-drawer-inner">
+      <div class="gc-drawer-head">
+        <div>
+          <span class="gc-drawer-chip" id="drawer-chip">SRC 01</span>
+          <span class="gc-drawer-cat" id="drawer-category">Grid Operations</span>
+        </div>
+        <button type="button" class="gc-drawer-close" id="drawer-close" aria-label="Close source details" autofocus>Close</button>
+      </div>
+      <h2 id="drawer-title" class="gc-drawer-title">Source Title</h2>
+      <dl class="gc-drawer-meta">
+        <div>
+          <dt>Publisher</dt>
+          <dd id="drawer-publisher"></dd>
+        </div>
+        <div>
+          <dt>Date / Period</dt>
+          <dd id="drawer-date"></dd>
+        </div>
+      </dl>
+      <p class="gc-drawer-detail" id="drawer-detail"></p>
+      <p class="gc-drawer-verify" id="drawer-verify"></p>
+      <div class="gc-drawer-cite-box">
+        <span class="gc-cite-label">Formatted Citation</span>
+        <blockquote id="drawer-citation"></blockquote>
+      </div>
+      <div class="gc-drawer-actions">
+        <button type="button" class="gc-primary-btn" id="copy-citation-btn">Copy Citation</button>
+        <a id="drawer-url" class="gc-secondary-btn" href="#" target="_blank" rel="noopener noreferrer">Open Primary Source</a>
+      </div>
+      <p class="gc-copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script src="/site-nav.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

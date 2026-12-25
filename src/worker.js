@@ -3,6 +3,105 @@ import { parseYouTubeFeed, YOUTUBE_FEED_URL, YOUTUBE_CHANNEL_URL } from "./youtu
 
 const CACHE_TTL_SECONDS = 300; // 5-minute edge cache
 const VIDEO_CACHE_TTL_SECONDS = 1800; // 30-minute edge cache
+const FALLBACK_GRID = {
+  intensity_g_co2: 57,
+  index_label: "low",
+  wind_pct: 65.4,
+  gas_pct: 8.9,
+  scotland_wind_pct: 84.1,
+  scotland_intensity: 0,
+  updated_at: "2026-12-25T22:30:00Z",
+  source_mode: "cached_fallback",
+};
+
+function extractFuelPct(mix, fuel) {
+  if (!Array.isArray(mix)) return null;
+  const row = mix.find((m) => m && m.fuel === fuel);
+  return row && Number.isFinite(Number(row.perc)) ? Math.round(Number(row.perc) * 10) / 10 : null;
+}
+
+async function fetchGridJson(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4000);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { Accept: "application/json", "User-Agent": "WorthHearingWeb/1.0 (+https://worthhearing.co.uk)" },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function handleGrid(url, ctx) {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheKey = new Request(`${url.origin}/api/grid`, { method: "GET" });
+  if (cache) {
+    const cached = await cache.match(cacheKey);
+    if (cached) return cached;
+  }
+
+  const [intensityRes, genRes, scotRes] = await Promise.allSettled([
+    fetchGridJson("https://api.carbonintensity.org.uk/intensity"),
+    fetchGridJson("https://api.carbonintensity.org.uk/generation"),
+    fetchGridJson("https://api.carbonintensity.org.uk/regional/scotland"),
+  ]);
+
+  let anyLive = false;
+  let intensity = FALLBACK_GRID.intensity_g_co2;
+  let indexLabel = FALLBACK_GRID.index_label;
+  let windPct = FALLBACK_GRID.wind_pct;
+  let gasPct = FALLBACK_GRID.gas_pct;
+  let scotWindPct = FALLBACK_GRID.scotland_wind_pct;
+  let scotIntensity = FALLBACK_GRID.scotland_intensity;
+  let updatedAt = FALLBACK_GRID.updated_at;
+
+  if (intensityRes.status === "fulfilled") {
+    const row = intensityRes.value?.data?.[0];
+    const actual = row?.intensity?.actual ?? row?.intensity?.forecast;
+    if (Number.isFinite(Number(actual))) {
+      intensity = Math.round(Number(actual));
+      indexLabel = String(row?.intensity?.index || indexLabel);
+      updatedAt = row?.to || row?.from || new Date().toISOString();
+      anyLive = true;
+    }
+  }
+  if (genRes.status === "fulfilled") {
+    const mix = genRes.value?.data?.generationmix;
+    const w = extractFuelPct(mix, "wind");
+    const g = extractFuelPct(mix, "gas");
+    if (w !== null) { windPct = w; anyLive = true; }
+    if (g !== null) { gasPct = g; anyLive = true; }
+  }
+  if (scotRes.status === "fulfilled") {
+    const scot = scotRes.value?.data?.[0]?.data?.[0];
+    const sw = extractFuelPct(scot?.generationmix, "wind");
+    const si = scot?.intensity?.forecast;
+    if (sw !== null) { scotWindPct = sw; anyLive = true; }
+    if (Number.isFinite(Number(si))) { scotIntensity = Math.round(Number(si)); anyLive = true; }
+  }
+
+  const res = jsonResponse(
+    {
+      intensity_g_co2: intensity,
+      index_label: indexLabel,
+      wind_pct: windPct,
+      gas_pct: gasPct,
+      scotland_wind_pct: scotWindPct,
+      scotland_intensity: scotIntensity,
+      updated_at: anyLive ? new Date(updatedAt).toISOString().replace(".000Z", "Z") : updatedAt,
+      source_mode: anyLive ? "live" : "cached_fallback",
+    },
+    200,
+    { "Cache-Control": `public, max-age=${CACHE_TTL_SECONDS}, s-maxage=${CACHE_TTL_SECONDS}` }
+  );
+  if (cache && ctx?.waitUntil) {
+    ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  }
+  return res;
+}
 
 function resolveCorsOrigin(request) {
   const origin = request?.headers?.get("Origin") || "";
@@ -80,6 +179,10 @@ export default {
     // Backward-compatible redirect: /cabinet/ -> / (preserving ?mp= and ?a=&b= QR deep-links)
     if (url.pathname === "/cabinet" || url.pathname === "/cabinet/" || url.pathname === "/cabinet/index.html") {
       return Response.redirect(`${url.origin}/${url.search}`, 301);
+    }
+
+    if (url.pathname === "/api/grid") {
+      return handleGrid(url, ctx);
     }
 
     if (url.pathname === "/api/health") {
