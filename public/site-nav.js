@@ -158,7 +158,6 @@
             <a href="https://www.youtube.com/@worthhearing_official" target="_blank" rel="noopener">YouTube</a>
             <a href="https://www.tiktok.com/@worthhearingofficial" target="_blank" rel="noopener">TikTok</a>
             <a href="https://www.instagram.com/worthhearingofficial/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://x.com/worthhearinguk" target="_blank" rel="noopener">X</a>
             <a href="https://www.facebook.com/people/Worth-Hearing/61597196006540/" target="_blank" rel="noopener">Facebook</a>
           </nav>
         </div>
