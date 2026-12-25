@@ -4,16 +4,36 @@ import { parseYouTubeFeed, YOUTUBE_FEED_URL, YOUTUBE_CHANNEL_URL } from "./youtu
 const CACHE_TTL_SECONDS = 300; // 5-minute edge cache
 const VIDEO_CACHE_TTL_SECONDS = 1800; // 30-minute edge cache
 
-function jsonResponse(data, status = 200, extraHeaders = {}) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Access-Control-Allow-Origin": "*",
-      "X-Content-Type-Options": "nosniff",
-      ...extraHeaders,
-    },
-  });
+function resolveCorsOrigin(request) {
+  const origin = request?.headers?.get("Origin") || "";
+  if (!origin) return "";
+  try {
+    const parsed = new URL(origin);
+    const reqOrigin = new URL(request.url).origin;
+    if (
+      parsed.origin === reqOrigin ||
+      parsed.origin === "https://worthhearing.co.uk" ||
+      parsed.origin === "https://www.worthhearing.co.uk" ||
+      (parsed.protocol === "http:" && (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1"))
+    ) {
+      return parsed.origin;
+    }
+  } catch {}
+  return "";
+}
+
+function jsonResponse(data, status = 200, extraHeaders = {}, request = null) {
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "X-Content-Type-Options": "nosniff",
+    ...extraHeaders,
+  };
+  const allowOrigin = request ? resolveCorsOrigin(request) : "";
+  if (allowOrigin) {
+    headers["Access-Control-Allow-Origin"] = allowOrigin;
+    headers["Vary"] = "Origin";
+  }
+  return new Response(JSON.stringify(data), { status, headers });
 }
 
 export default {
@@ -21,10 +41,15 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === "OPTIONS") {
+      const allowOrigin = resolveCorsOrigin(request);
+      if (!allowOrigin) {
+        return new Response(null, { status: 403 });
+      }
       return new Response(null, {
         status: 204,
         headers: {
-          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Origin": allowOrigin,
+          "Vary": "Origin",
           "Access-Control-Allow-Methods": "GET, OPTIONS",
           "Access-Control-Allow-Headers": "Content-Type",
         },
@@ -67,7 +92,7 @@ export default {
     }
 
     if (url.pathname === "/api/videos") {
-      const bypass = url.searchParams.get("refresh") === "1";
+      const bypass = false;
       const cacheKey = new Request(`${url.origin}/api/videos`, { method: "GET" });
       const cache = typeof caches !== "undefined" ? caches.default : null;
 
@@ -120,7 +145,7 @@ export default {
     }
 
     if (url.pathname === "/api/pulse") {
-      const bypass = url.searchParams.get("refresh") === "1";
+      const bypass = false;
       const cacheKey = new Request(`${url.origin}/api/pulse`, { method: "GET" });
       const cache = typeof caches !== "undefined" ? caches.default : null;
 
