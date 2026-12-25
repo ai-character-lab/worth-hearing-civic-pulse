@@ -155,10 +155,11 @@
             </p>
           </div>
           <nav class="wh-footer-socials" aria-label="Follow Worth Hearing">
-            <a href="https://www.youtube.com/@worthhearing_official" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://www.youtube.com/@worthhearing_official" target="_blank" rel="noopener">YouTube ↗</a>
             <a href="https://www.tiktok.com/@worthhearingofficial" target="_blank" rel="noopener">TikTok</a>
             <a href="https://www.instagram.com/worthhearingofficial/" target="_blank" rel="noopener">Instagram</a>
             <a href="https://www.facebook.com/people/Worth-Hearing/61597196006540/" target="_blank" rel="noopener">Facebook</a>
+            <a href="mailto:worthhearingofficial@gmail.com">Email</a>
           </nav>
         </div>
       </footer>
