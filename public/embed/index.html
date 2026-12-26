@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embed Free Civic Widgets | Worth Hearing</title>
+  <meta name="description" content="Free, non-partisan iframe widgets for UK websites, charities, community groups, and newsrooms: Live UK Grid Curtailment & Carbon Intensity.">
+  <link rel="canonical" href="https://worthhearing.co.uk/embed/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site-nav.css">
+  <script src="/site-nav.js" defer></script>
+  <style>
+    :root { --bg:#111318; --card:#181C24; --ink:#F3F5F8; --muted:#AAB3C2; --line:#2B3242; --teal:#4EA8A2; }
+    html[data-theme="light"] { --bg:#F6F3EC; --card:#FFFFFF; --ink:#14171C; --muted:#4E5562; --line:#D5CFC2; --teal:#0F6E6A; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    .em-wrap { max-width:1020px; margin:0 auto; padding:26px 20px 64px; }
+    .em-card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; margin-top:18px; }
+    textarea { width:100%; font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; padding:10px; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:5px; margin:10px 0; }
+    button.copy { background:var(--teal); color:#0D1214; border:0; padding:8px 14px; border-radius:5px; font-weight:800; cursor:pointer; }
+    html[data-theme="light"] button.copy { color:#FFFFFF; }
+    iframe { width:100%; border:1px solid var(--line); border-radius:8px; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div id="wh-nav-mount" data-active="embed" data-subtitle="NON-PARTISAN UK PARLIAMENT DATA"></div>
+  <main class="em-wrap">
+    <h1>Free Embeddable Civic Widgets</h1>
+    <p style="color:var(--muted)">Free for community groups, charities, journalists, and independent sites with attribution intact. Need custom API feeds? Register via <a href="/tracker/#briefing-waitlist" style="color:var(--teal);font-weight:700">Watchdog Pro early access</a>.</p>
+    <section class="em-card">
+      <h2 style="margin:0 0 6px">Live UK Grid Intensity &amp; Wind Share</h2>
+      <p style="margin:0;color:var(--muted)">Pulls live NESO Carbon Intensity &amp; fuel mix via Worth Hearing's 5-minute edge cache.</p>
+      <textarea readonly rows="2" id="codeGrid">&lt;iframe src="https://worthhearing.co.uk/embed/grid/" title="UK Live Grid &amp; Wind Share — Worth Hearing" width="100%" height="210" style="border:0;border-radius:8px;max-width:520px" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+      <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('codeGrid').value).then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy embed code',1400)})">Copy embed code</button>
+      <iframe src="/embed/grid/" height="210" title="Live UK Grid preview"></iframe>
+    </section>
+  </main>
+</body>
+</html>

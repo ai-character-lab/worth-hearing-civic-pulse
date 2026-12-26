@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live UK Grid &amp; Wind | Worth Hearing Embed</title>
+  <style>
+    :root { --bg:#111318; --card:#181C24; --ink:#F3F5F8; --muted:#AAB3C2; --line:#2B3242; --teal:#4EA8A2; }
+    [data-theme="light"] { --bg:#F6F3EC; --card:#FFFFFF; --ink:#14171C; --muted:#4E5562; --line:#D5CFC2; --teal:#0F6E6A; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:12px; background:var(--bg); color:var(--ink); font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .kicker { font:700 11px/1 ui-monospace,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin-bottom:6px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+    .stat { border:1px solid var(--line); border-radius:6px; padding:8px; }
+    .stat strong { display:block; font-size:10px; color:var(--muted); text-transform:uppercase; }
+    .stat span { font-size:20px; font-weight:800; }
+    .attr { margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; }
+    .attr a { color:var(--teal); font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="kicker">Live GB Grid · Wind &amp; Gas</div>
+    <div class="grid">
+      <div class="stat"><strong>GB Wind</strong><span id="wPct">—</span></div>
+      <div class="stat"><strong>Scotland Wind</strong><span id="swPct">—</span></div>
+      <div class="stat"><strong>GB Gas</strong><span id="gPct">—</span></div>
+    </div>
+    <div style="margin-top:8px;font-size:12px;color:var(--muted)" id="meta">Loading live grid data…</div>
+    <div class="attr"><span>NESO Carbon Intensity API</span><a href="https://worthhearing.co.uk/tools/grid-curtailment/?src=embed-grid" target="_blank" rel="noopener">Worth Hearing Grid Lab ↗</a></div>
+  </div>
+  <script>
+    (function () {
+      if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      fetch('/api/signal', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ event_type:'embed_view', target_key:'embed-grid', source:'embed' }), keepalive:true }).catch(function(){});
+      fetch('/api/grid').then(function (r) { return r.json(); }).then(function (d) {
+        document.getElementById('wPct').textContent = (d.wind_pct ?? '—') + '%';
+        document.getElementById('swPct').textContent = (d.scotland_wind_pct ?? '—') + '%';
+        document.getElementById('gPct').textContent = (d.gas_pct ?? '—') + '%';
+        document.getElementById('meta').textContent = 'Carbon intensity: ' + d.intensity_g_co2 + ' gCO2/kWh (' + d.index_label + ') · ' + (d.source_mode === 'live' ? 'Live' : 'Cached');
+      }).catch(function () {
+        document.getElementById('meta').textContent = 'Grid API temporarily unavailable.';
+      });
+    })();
+  </script>
+</body>
+</html>

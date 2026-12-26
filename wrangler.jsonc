@@ -24,6 +24,13 @@
       "custom_domain": true
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "worth-hearing-db",
+      "database_id": "e99b421a-e24f-40e0-9da1-5ec2638537f5"
+    }
+  ],
   "observability": {
     "enabled": false
   }

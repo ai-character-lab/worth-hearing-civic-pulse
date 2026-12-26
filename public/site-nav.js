@@ -7,6 +7,8 @@
     { key: "spend", label: "Council Spend", href: "/spend/", desc: "£3.79bn audited 2026/27 council £500+ receipts" },
     { key: "uk-bill", label: "UK Bill", href: "/uk-bill/", desc: "Blair to Starmer cash vs. multi-year pledges" },
     { key: "grid-curtailment", label: "Grid Costs", href: "/tools/grid-curtailment/", desc: "Why UK bills pay wind farms to switch off (£1.46bn+)" },
+    { key: "tracker", label: "Tracker", href: "/tracker/", desc: "Manifesto pledges verified against official UK outturns" },
+    { key: "embed", label: "Embed", href: "/embed/", desc: "Free attribution-linked civic widgets for any site" },
     { key: "videos", label: "Videos", href: "/#videos", desc: "Latest Worth Hearing YouTube clips & explainers" },
   ];
 

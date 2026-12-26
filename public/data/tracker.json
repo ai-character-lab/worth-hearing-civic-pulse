@@ -1,0 +1,167 @@
+{
+  "updated_at": "2026-12-26T16:38:18Z",
+  "jurisdiction": "uk",
+  "count": 7,
+  "claims": [
+    {
+      "claim_id": "uk:clean-power-bills-curtailment",
+      "topic_slug": "energy-bills",
+      "party_or_gov": "UK Government (Labour)",
+      "headline": "Great British Energy, clean power & lowering household energy bills",
+      "exact_pledge": "Set up Great British Energy, a publicly-owned clean power company, to cut bills for good and boost energy security, paid for by a windfall tax on oil and gas giants.",
+      "source_doc_id": "ge2024-labour",
+      "source_citation": "Labour Manifesto 2024 ('Change'), p.8",
+      "source_url": "https://www.manifestos.org.uk/manifesto/2024/labour",
+      "metric_label": "GB grid constraint / curtailment bill",
+      "metric_baseline": "~£1.46bn GB constraint costs (2025)",
+      "metric_latest": ">98% of curtailed wind sits behind Scottish grid boundaries; EGL1/EGL2 due 2029+",
+      "metric_source": "NESO Balancing Costs & Worth Hearing Grid Lab",
+      "metric_source_url": "https://worthhearing.co.uk/tools/grid-curtailment/",
+      "status": "DELAYED",
+      "status_note": "Regional wholesale pricing was rejected under REMA (July 2025), leaving billpayers funding curtailment payments until major subsea links open.",
+      "key_dates": [
+        "2025-07 REMA zonal pricing rejected",
+        "2029+ Eastern Green Links 1 & 2"
+      ],
+      "related_action_url": "/tools/grid-curtailment/",
+      "last_verified": "2026-12-26"
+    },
+    {
+      "claim_id": "uk:tax-rates-pledge",
+      "topic_slug": "tax-fiscal",
+      "party_or_gov": "UK Government (Labour)",
+      "headline": "No increase in Income Tax rates, employee NI, or VAT",
+      "exact_pledge": "We will not increase National Insurance, the basic, higher, or additional rates of Income Tax, or VAT.",
+      "source_doc_id": "ge2024-labour",
+      "source_citation": "Labour Manifesto 2024 ('Change'), p.13",
+      "source_url": "https://www.manifestos.org.uk/manifesto/2024/labour",
+      "metric_label": "Headline rates vs. threshold freeze (fiscal drag)",
+      "metric_baseline": "Headline rates held (excl. employer NI changes)",
+      "metric_latest": "Frozen tax thresholds pull millions more earners into higher bands through OBR forecast horizon",
+      "metric_source": "OBR Economic and Fiscal Outlook & HM Treasury",
+      "metric_source_url": "https://obr.uk/efo/",
+      "status": "DISPUTED",
+      "status_note": "Headline Income Tax, employee NI, and VAT rates remain unchanged, while employer NI rises and frozen personal thresholds increase effective tax take.",
+      "key_dates": [
+        "2024-06 Manifesto pledge",
+        "2024-10 Autumn Budget"
+      ],
+      "related_action_url": "/uk-bill/",
+      "last_verified": "2026-12-26"
+    },
+    {
+      "claim_id": "uk:fiscal-responsibility-welfare",
+      "topic_slug": "welfare-benefits",
+      "party_or_gov": "UK Government (Labour)",
+      "headline": "Fiscal rules & statutory welfare spending oversight",
+      "exact_pledge": "Fully costed, fully funded - built on a rock of fiscal responsibility.",
+      "source_doc_id": "ge2024-labour",
+      "source_citation": "Labour Manifesto 2024 ('Change'), p.6",
+      "source_url": "https://www.manifestos.org.uk/manifesto/2024/labour",
+      "metric_label": "OBR statutory welfare cap compliance",
+      "metric_baseline": "Statutory cap assessed at every OBR fiscal event",
+      "metric_latest": "OBR fiscal projections tracked alongside DWP health & disability benefit growth",
+      "metric_source": "OBR Welfare Trends Report & Worth Hearing /uk-bill/",
+      "metric_source_url": "https://obr.uk/wtr/",
+      "status": "DISPUTED",
+      "status_note": "Rising health/disability welfare pressures and borrowing margins remain key contested tests of the fiscal framework.",
+      "key_dates": [
+        "2024-06 Manifesto pledge",
+        "2026-12 Ongoing OBR scrutiny"
+      ],
+      "related_action_url": "/uk-bill/",
+      "last_verified": "2026-12-26"
+    },
+    {
+      "claim_id": "uk:housing-1-5m-homes",
+      "topic_slug": "housing-planning",
+      "party_or_gov": "UK Government (Labour)",
+      "headline": "Build 1.5 million new homes over the Parliament",
+      "exact_pledge": "Labour will get Britain building again, creating jobs across England, with 1.5 million new homes over the next parliament.",
+      "source_doc_id": "ge2024-labour",
+      "source_citation": "Labour Manifesto 2024 ('Change'), p.22 (summary p.14)",
+      "source_url": "https://www.manifestos.org.uk/manifesto/2024/labour",
+      "metric_label": "Target vs. required annual pace",
+      "metric_baseline": "~300,000 net additions/yr average required",
+      "metric_latest": "Tracking via MHCLG live net additional dwellings & NPPF reform",
+      "metric_source": "MHCLG Housing Supply Statistics & UK Parliament Library",
+      "metric_source_url": "https://www.gov.uk/government/collections/housing-supply-statistics",
+      "status": "IN_PROGRESS",
+      "status_note": "NPPF planning reforms enacted; full five-year delivery pace depends on local plan adoption and build-out rates through 2029.",
+      "key_dates": [
+        "2024-06 Manifesto pledge",
+        "2029 End of Parliament"
+      ],
+      "related_action_url": "",
+      "last_verified": "2026-12-26"
+    },
+    {
+      "claim_id": "uk:net-migration-asylum-hotels",
+      "topic_slug": "immigration-asylum",
+      "party_or_gov": "UK Government (Labour)",
+      "headline": "Reduce net migration & end asylum hotel use",
+      "exact_pledge": "We will hire additional caseworkers to clear the Conservatives' backlog and end asylum hotels, saving the taxpayer billions of pounds.",
+      "source_doc_id": "ge2024-labour",
+      "source_citation": "Labour Manifesto 2024 ('Change'), p.12 & p.24",
+      "source_url": "https://www.manifestos.org.uk/manifesto/2024/labour",
+      "metric_label": "Latest ONS LTIM & Home Office asylum system releases",
+      "metric_baseline": "ONS Long-term International Migration (provisional baseline)",
+      "metric_latest": "Track against latest Home Office YE Immigration Statistics & ONS LTIM releases",
+      "metric_source": "ONS LTIM & Home Office Immigration System Statistics",
+      "metric_source_url": "https://www.gov.uk/government/collections/immigration-statistics-quarterly-release",
+      "status": "IN_PROGRESS",
+      "status_note": "Cross-party scrutiny continues over asylum accommodation expenditure, returns capacity, and long-term visa routes.",
+      "key_dates": [
+        "2026-11 ONS LTIM & Home Office releases"
+      ],
+      "related_action_url": "",
+      "last_verified": "2026-12-26"
+    },
+    {
+      "claim_id": "uk:nhs-england-18-weeks",
+      "topic_slug": "nhs-uk",
+      "party_or_gov": "UK Government (Labour)",
+      "headline": "Restore the NHS England 18-week referral-to-treatment standard",
+      "exact_pledge": "Patients should expect to wait no longer than 18 weeks from referral for consultant-led treatment of non-urgent health conditions.",
+      "source_doc_id": "ge2024-labour",
+      "source_citation": "Labour Manifesto 2024 ('Change'), p.58",
+      "source_url": "https://www.manifestos.org.uk/manifesto/2024/labour",
+      "metric_label": "92% within 18 weeks constitutional standard",
+      "metric_baseline": "NHS England RTT standard: 92% within 18 weeks",
+      "metric_latest": "Monitored monthly via NHS England Referral to Treatment (RTT) statistics",
+      "metric_source": "NHS England RTT Waiting Times",
+      "metric_source_url": "https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/",
+      "status": "IN_PROGRESS",
+      "status_note": "Target spans the full Parliament; progress is measured strictly against monthly NHS England RTT outturn releases.",
+      "key_dates": [
+        "2024-06 Manifesto pledge",
+        "2029 End of Parliament"
+      ],
+      "related_action_url": "",
+      "last_verified": "2026-12-26"
+    },
+    {
+      "claim_id": "uk:council-transparency-500",
+      "topic_slug": "local-councils",
+      "party_or_gov": "UK Government (MHCLG)",
+      "headline": "Local Government Transparency Code £500+ spend reporting",
+      "exact_pledge": "Statutory obligation under the 2015 Transparency Code to publish council spending over £500 as open CSV data.",
+      "source_doc_id": null,
+      "source_citation": "Local Government Transparency Code 2015 & MHCLG Consultation (30 Nov 2026)",
+      "source_url": "https://www.gov.uk/government/publications/local-government-transparency-code-2015",
+      "metric_label": "Open £500+ CSV reporting status",
+      "metric_baseline": "Mandatory since 2015 (used in £3.79bn Council Spend Spotlight)",
+      "metric_latest": "MHCLG consulting on repealing/replacing code (closes 8 Feb 2027)",
+      "metric_source": "MHCLG Consultation & Worth Hearing /spend/",
+      "metric_source_url": "https://worthhearing.co.uk/action/council-transparency/",
+      "status": "REVERSED",
+      "status_note": "Proposed repeal consultation is live until 8 Feb 2027; open CSVs provide 3x faster local spending signals than delayed statutory accounts.",
+      "key_dates": [
+        "2026-11-30 Consultation opened",
+        "2027-02-08 Consultation closes"
+      ],
+      "related_action_url": "/action/council-transparency/",
+      "last_verified": "2026-12-26"
+    }
+  ]
+}

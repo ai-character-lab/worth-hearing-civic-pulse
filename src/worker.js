@@ -3,6 +3,19 @@ import { parseYouTubeFeed, YOUTUBE_FEED_URL, YOUTUBE_CHANNEL_URL } from "./youtu
 
 const CACHE_TTL_SECONDS = 300; // 5-minute edge cache
 const VIDEO_CACHE_TTL_SECONDS = 1800; // 30-minute edge cache
+const WH_ALLOWED_EVENTS = new Set([
+  "action_view",
+  "consult_click",
+  "mp_contact_click",
+  "petition_click",
+  "tracker_view",
+  "embed_view",
+  "waitlist_signup",
+]);
+const WH_ALLOWED_TIERS = new Set(["weekly_briefing", "watchdog_pro", "both"]);
+const WH_ALLOWED_ORGS = new Set(["citizen", "charity", "media", "trade_body", "business", "council", "academic", "other"]);
+const WH_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const WH_BOT_UA_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|headless|curl|wget|python-requests/i;
 const FALLBACK_GRID = {
   intensity_g_co2: 57,
   index_label: "low",
@@ -149,7 +162,7 @@ export default {
         headers: {
           "Access-Control-Allow-Origin": allowOrigin,
           "Vary": "Origin",
-          "Access-Control-Allow-Methods": "GET, OPTIONS",
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
           "Access-Control-Allow-Headers": "Content-Type",
         },
       });
@@ -183,6 +196,84 @@ export default {
 
     if (url.pathname === "/api/grid") {
       return handleGrid(url, ctx);
+    }
+
+    if (url.pathname === "/api/signal" && request.method === "POST") {
+      if (!env?.DB) return new Response(null, { status: 204 });
+      const ua = request.headers.get("User-Agent") || "";
+      if (WH_BOT_UA_RE.test(ua)) return new Response(null, { status: 204 });
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ error: "Invalid JSON" }, 400);
+      }
+      const eventType = String(body?.event_type || "").trim();
+      const targetKey = String(body?.target_key || "").trim().slice(0, 120);
+      const source = String(body?.source || "direct").trim().slice(0, 60) || "direct";
+      if (!WH_ALLOWED_EVENTS.has(eventType) || !targetKey) {
+        return jsonResponse({ error: "Invalid signal" }, 400);
+      }
+      const day = new Date().toISOString().slice(0, 10);
+      await env.DB.prepare(
+        `INSERT INTO site_signals (day, event_type, target_key, source, count)
+         VALUES (?1, ?2, ?3, ?4, 1)
+         ON CONFLICT(day, event_type, target_key, source) DO UPDATE SET count = count + 1`
+      )
+        .bind(day, eventType, targetKey, source)
+        .run();
+      return new Response(null, { status: 204 });
+    }
+
+    if (url.pathname === "/api/waitlist" && request.method === "POST") {
+      if (!env?.DB) return jsonResponse({ error: "Signup database not yet connected" }, 503);
+      const origin = request.headers.get("Origin") || "";
+      if (origin && !resolveCorsOrigin(request)) {
+        return jsonResponse({ error: "Invalid request origin" }, 403);
+      }
+      let body;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ error: "Invalid JSON" }, 400);
+      }
+      if (String(body?.company_url || "").trim() !== "") {
+        return jsonResponse({ ok: true, message: "Thank you." }, 200);
+      }
+      const email = String(body?.email || "").trim().toLowerCase().slice(0, 160);
+      if (!WH_EMAIL_RE.test(email)) {
+        return jsonResponse({ error: "Please enter a valid email address." }, 400);
+      }
+      const tierRaw = String(body?.interest_tier || "weekly_briefing").toLowerCase();
+      const tier = WH_ALLOWED_TIERS.has(tierRaw) ? tierRaw : "weekly_briefing";
+      const orgRaw = String(body?.org_type || "citizen").toLowerCase();
+      const org = WH_ALLOWED_ORGS.has(orgRaw) ? orgRaw : "citizen";
+      const topics = String(body?.topics_interest || "").trim().slice(0, 200);
+      const srcPage = String(body?.source_page || "/").trim().slice(0, 120);
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        `INSERT INTO briefing_waitlist (email, interest_tier, org_type, topics_interest, source_page, created_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+         ON CONFLICT(email) DO UPDATE SET
+           interest_tier = excluded.interest_tier,
+           org_type = excluded.org_type,
+           topics_interest = excluded.topics_interest,
+           source_page = excluded.source_page`
+      )
+        .bind(email, tier, org, topics, srcPage, now)
+        .run();
+      const day = now.slice(0, 10);
+      await env.DB.prepare(
+        `INSERT INTO site_signals (day, event_type, target_key, source, count)
+         VALUES (?1, 'waitlist_signup', ?2, 'web', 1)
+         ON CONFLICT(day, event_type, target_key, source) DO UPDATE SET count = count + 1`
+      )
+        .bind(day, tier)
+        .run();
+      return jsonResponse({
+        ok: true,
+        message: "You're on the list — we'll email you once the weekly neutral briefing launches (no spam, unsubscribe anytime).",
+      }, 200, {}, request);
     }
 
     if (url.pathname === "/api/health") {
@@ -442,7 +533,14 @@ export default {
     }
 
     if (env?.ASSETS) {
-      return env.ASSETS.fetch(request);
+      const assetResp = await env.ASSETS.fetch(request);
+      if (url.pathname.startsWith("/embed/")) {
+        const h = new Headers(assetResp.headers);
+        h.delete("X-Frame-Options");
+        h.set("Content-Security-Policy", "frame-ancestors *");
+        return new Response(assetResp.body, { status: assetResp.status, statusText: assetResp.statusText, headers: h });
+      }
+      return assetResp;
     }
 
     return new Response("Not Found", { status: 404 });

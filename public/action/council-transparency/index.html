@@ -659,5 +659,5 @@
       }
     })();
   </script>
-</body>
+<script>(function(){function s(t,k){try{fetch("/api/signal",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event_type:t,target_key:k,source:"action"}),keepalive:true}).catch(function(){});}catch(e){}}s("action_view","council-transparency");document.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(/consult\.gov\.scot|gov\.uk.*consult/i.test(h))s("consult_click","council-transparency");else if(/writetothem|parliament\.scot|contact/i.test(h))s("mp_contact_click","council-transparency");else if(/petition/i.test(h))s("petition_click","council-transparency");});})();</script></body>
 </html>
