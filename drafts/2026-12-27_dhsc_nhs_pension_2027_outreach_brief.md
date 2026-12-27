@@ -1,6 +1,8 @@
 # Worth Hearing: DHSC NHS Pension Scheme (April 2027) outreach brief
 
-Status: Approved & schedule-sent via `worthhearingofficial@gmail.com` for **Mon 4 Jan 2027, 09:00 GMT** (5 individual emails verified in `#scheduled`: BMA `mediaoffice@bma.org.uk`, RCN `mediateam@rcn.org.uk`, HSJ `newsdesk@hsj.co.uk`, Pulse `editor@pulsetoday.co.uk`, and The BMJ `editor@bmj.com`).
+Status: Approved & schedule-sent via `worthhearingofficial@gmail.com` — **14 individual emails verified in `#scheduled`, `0` drafts remaining**:
+- **Wave 1 (`Mon 4 Jan 2027, 09:00 GMT` — 5 emails):** BMA (`mediaoffice@bma.org.uk`, `?src=outreach-union`), RCN (`mediateam@rcn.org.uk`, `?src=outreach-union`), HSJ (`newsdesk@hsj.co.uk`, `?src=outreach-media`), Pulse (`editor@pulsetoday.co.uk`, `?src=outreach-media`), and The BMJ (`editor@bmj.com`, `?src=outreach-media`).
+- **Wave 2 (`Tue 5 Jan 2027, 09:00 GMT` — 9 emails):** GMB (`press.office@gmb.org.uk`, `?src=outreach-union`), RCM (`media@rcm.org.uk`, `?src=outreach-union`), *Nursing Standard* (`flavia.munn@rcn.org.uk`, `?src=outreach-media`), NHS Employers Pensions (`pensions@nhsemployers.org`, `?src=outreach-employer`), LGA (`media.office@local.gov.uk`, `?src=outreach-employer`), Medical Schools Council (`press@medschools.ac.uk`, `?src=outreach-employer`), WAY Widowed and Young (`media@widowedandyoung.org.uk`, `?src=outreach-bereavement`), Cruse Bereavement Support (`press@cruse.org.uk`, `?src=outreach-bereavement`), and Pensions Policy Institute (`press@pensionspolicyinstitute.org.uk`, `?src=outreach-policy`).
 Sender identity: Worth Hearing (`worthhearingofficial@gmail.com`). Zero personal names, addresses, or phone numbers.
 Consultation deadline: 14 January 2027 at 23:59 GMT (opened 19 November 2026; 8-week window).
 Official GOV.UK consultation URL: https://www.gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027
@@ -46,6 +48,13 @@ Short submissions in respondents' own words carry the most weight. No reply need
 Kind regards,
 Worth Hearing
 worthhearingofficial@gmail.com
+
+- **Wave 1 (`Mon 4 Jan 2027, 09:00 GMT`):** All 5 emails used subject `Consultation closes 14 Jan: NHS Pension Scheme April 2027 changes` with `?src=outreach-union` / `?src=outreach-media`.
+- **Wave 2 (`Tue 5 Jan 2027, 09:00 GMT` — tailored subjects & angles by sector):**
+  - *Unions & nursing press:* `Consultation closes 14 Jan: NHS Pension Scheme April 2027 changes` — GMB (`press.office@gmb.org.uk`, `?src=outreach-union`), RCM (`media@rcm.org.uk`, `?src=outreach-union`), *Nursing Standard* (`flavia.munn@rcn.org.uk`, `?src=outreach-media`).
+  - *NHS HR & unfunded employers (`15.58%` rate / BPPL opt-in admin):* `Closes 14 Jan: April 2027 NHS Pension employer rate & BPPL consultation` — NHS Employers (`pensions@nhsemployers.org`); `Closes 14 Jan: 15.58% NHS Pension rate for unfunded employers (April 2027)` — LGA (`media.office@local.gov.uk`); `Closes 14 Jan: 15.58% NHS Pension rate for university medical schools` — Medical Schools Council (`press@medschools.ac.uk`), all `?src=outreach-employer`.
+  - *Bereavement charities (Finance Act 2026 IHT & retrospective `6 Apr 2026` BPPL):* `Closes 14 Jan: NHS Pension IHT & Bereaved Partner Leave consultation` — WAY (`media@widowedandyoung.org.uk`), Cruse (`press@cruse.org.uk`), both `?src=outreach-bereavement`.
+  - *Pensions policy (2024 GAD / SCAPE shift & IHT alignment):* `Closes 14 Jan: DHSC April 2027 NHS Pension regulations consultation` — PPI (`press@pensionspolicyinstitute.org.uk`, `?src=outreach-policy`).
 
 ## Pre-send checks (owner gate)
 
