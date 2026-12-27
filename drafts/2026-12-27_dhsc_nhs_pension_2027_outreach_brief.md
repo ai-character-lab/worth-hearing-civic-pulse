@@ -1,13 +1,13 @@
 # Worth Hearing: DHSC NHS Pension Scheme (April 2027) outreach brief
 
-Status: Draft only. Do not send emails without owner approval.
-Sender identity when approved: Worth Hearing (`worthhearingofficial@gmail.com`). Zero personal names, addresses, or phone numbers.
+Status: Approved & schedule-sent via `worthhearingofficial@gmail.com` for **Mon 4 Jan 2027, 09:00 GMT** (5 individual emails verified in `#scheduled`: BMA `mediaoffice@bma.org.uk`, RCN `mediateam@rcn.org.uk`, HSJ `newsdesk@hsj.co.uk`, Pulse `editor@pulsetoday.co.uk`, and The BMJ `editor@bmj.com`).
+Sender identity: Worth Hearing (`worthhearingofficial@gmail.com`). Zero personal names, addresses, or phone numbers.
 Consultation deadline: 14 January 2027 at 23:59 GMT (opened 19 November 2026; 8-week window).
 Official GOV.UK consultation URL: https://www.gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027
 Full HTML consultation document: https://www.gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027/proposed-changes-to-the-nhs-pension-scheme-for-april-2027-consultation-document
 Direct DHSC online survey: https://consultations.dhsc.gov.uk/nhs-pension-scheme-proposed-changes-for-april-2027
 Consultation queries email: `nhspsconsultations@dhsc.gov.uk`
-Companion resources: `https://worthhearing.co.uk/` (live) and `/action/nhs-pension-2027/` (staged Wrangler preview until owner promotes).
+Companion resources: `https://worthhearing.co.uk/` (live) and `https://worthhearing.co.uk/action/nhs-pension-2027/` (live, deployed `2026-12-27`, version `8392f051-df1c-4042-a317-bad040dd8372`).
 
 ## Objective
 
