@@ -1,5 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   classifyTopics,
   stripHtml,
@@ -243,4 +246,36 @@ test("POST /api/waitlist accepts outcome_alert and skips DB on honeypot", async 
   const hpRes = await worker.fetch(hpReq, { DB: mockDb }, {});
   assert.equal(hpRes.status, 200);
   assert.equal(calls.length, 0);
+});
+
+test("all full public HTML pages mount wh-site-header and wh-site-footer", () => {
+  const testDir = path.dirname(fileURLToPath(import.meta.url));
+  const publicDir = path.join(testDir, "..", "public");
+  const pages = [];
+
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+      } else if (entry.name === "index.html") {
+        const rel = path.relative(publicDir, fullPath).replaceAll(path.sep, "/");
+        if (rel !== "embed/grid/index.html") {
+          pages.push({ rel, fullPath });
+        }
+      }
+    }
+  }
+
+  walk(publicDir);
+  assert.ok(pages.length > 0, "Expected at least one public HTML page");
+
+  for (const { rel, fullPath } of pages) {
+    const html = fs.readFileSync(fullPath, "utf8");
+    assert.match(html, /\/site-nav\.css/, `${rel} must load /site-nav.css`);
+    assert.match(html, /\/site-nav\.js/, `${rel} must load /site-nav.js`);
+    assert.match(html, /id="wh-site-header"/, `${rel} must contain id="wh-site-header"`);
+    assert.match(html, /id="wh-site-footer"/, `${rel} must contain id="wh-site-footer"`);
+    assert.doesNotMatch(html, /id="wh-nav-mount"/, `${rel} must not use legacy id="wh-nav-mount"`);
+  }
 });

@@ -10,7 +10,7 @@
   <meta property="og:title" content="NHS Pension Scheme: Proposed Changes for April 2027 | Worth Hearing">
   <meta property="og:description" content="Plain-English guide to four technical amendments proposed by the Department of Health and Social Care across the 1995, 2008, and 2015 NHS Pension Scheme regulations. Member benefit entitlements remain">
   <meta property="og:url" content="https://worthhearing.co.uk/action/nhs-pension-2027/">
-  <meta property="og:image" content="https://worthhearing.co.uk/og-default.png">
+  <meta property="og:image" content="https://worthhearing.co.uk/og-pulse.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@worthhearinguk">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -18,35 +18,37 @@
   <link rel="stylesheet" href="/site-nav.css">
   <script src="/site-nav.js" defer></script>
   <style>
-    body { margin:0; background:#111318; color:#F3F5F8; font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    :root { --bg:#111318; --card:#181C24; --ink:#F3F5F8; --muted:#AEB6C4; --line:#2A3140; --teal:#4EA8A2; --btn-ink:#0D1214; }
+    html[data-theme="light"] { --bg:#F6F3EC; --card:#FFFFFF; --ink:#14171C; --muted:#4E5562; --line:#D5CFC2; --teal:#0F6E6A; --btn-ink:#FFFFFF; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     main { max-width:920px; margin:0 auto; padding:28px 20px 60px; }
-    .kicker { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#4EA8A2; margin-bottom:8px; }
+    .kicker { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; }
     h1 { margin:0 0 10px; font-size:clamp(1.6rem,3.4vw,2.2rem); line-height:1.18; }
-    .lead { font-size:1.05rem; color:#AEB6C4; margin:0 0 18px; }
-    .cta-strip { border:2px solid #4EA8A2; background:#181C24; border-radius:8px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:24px; }
+    .lead { font-size:1.05rem; color:var(--muted); margin:0 0 18px; }
+    .cta-strip { border:2px solid var(--teal); background:var(--card); border-radius:8px; padding:18px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:24px; }
     .btn-row { display:flex; flex-wrap:wrap; gap:10px; }
-    .btn-primary { display:inline-block; background:#4EA8A2; color:#FFFFFF !important; text-decoration:none; font-weight:700; padding:10px 18px; border-radius:6px; }
-    .btn-secondary { display:inline-block; border:1px solid #2A3140; background:transparent; color:#F3F5F8 !important; text-decoration:none; font-weight:600; padding:10px 16px; border-radius:6px; }
-    .deadline-pill { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.82rem; font-weight:700; color:#4EA8A2; }
+    .btn-primary { display:inline-block; background:var(--teal); color:#FFFFFF !important; text-decoration:none; font-weight:700; padding:10px 18px; border-radius:6px; }
+    .btn-secondary { display:inline-block; border:1px solid var(--line); background:transparent; color:var(--ink) !important; text-decoration:none; font-weight:600; padding:10px 16px; border-radius:6px; }
+    .deadline-pill { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.82rem; font-weight:700; color:var(--teal); }
     .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; margin:18px 0 24px; }
-    .card { background:#181C24; border:1px solid #2A3140; border-radius:8px; padding:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:18px; }
     .card h2 { margin:0 0 10px; font-size:1.05rem; }
-    .card ul { margin:0; padding-left:18px; display:grid; gap:7px; color:#AEB6C4; }
-    .card a { color:#4EA8A2; text-decoration:underline; }
-    .note { font-size:.86rem; color:#AEB6C4; margin-top:8px; }
-    .alert-card { background:#181C24; border:2px solid #4EA8A2; border-radius:8px; padding:18px 20px; margin-bottom:18px; }
+    .card ul { margin:0; padding-left:18px; display:grid; gap:7px; color:var(--muted); }
+    .card a { color:var(--teal); text-decoration:underline; }
+    .note { font-size:.86rem; color:var(--muted); margin-top:8px; }
+    .alert-card { background:var(--card); border:2px solid var(--teal); border-radius:8px; padding:18px 20px; margin-bottom:18px; }
     .alert-card h2 { margin:0 0 6px; font-size:1.08rem; }
-    .alert-card p { margin:0 0 12px; color:#AEB6C4; font-size:.93rem; }
+    .alert-card p { margin:0 0 12px; color:var(--muted); font-size:.93rem; }
     .alert-form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-    .alert-form input, .alert-form select { padding:9px 11px; border:1px solid #2A3140; border-radius:6px; background:#111318; color:#F3F5F8; font-size:.92rem; }
+    .alert-form input, .alert-form select { padding:9px 11px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font-size:.92rem; }
     .alert-form input[type=email] { min-width:220px; flex:1; }
-    .alert-form button { background:#4EA8A2; color:#0D1214; border:0; padding:10px 16px; border-radius:6px; font-weight:800; cursor:pointer; }
-    .alert-msg { margin-top:8px; font-size:.9rem; font-weight:600; color:#4EA8A2; }
+    .alert-form button { background:var(--teal); color:var(--btn-ink); border:0; padding:10px 16px; border-radius:6px; font-weight:800; cursor:pointer; }
+    .alert-msg { margin-top:8px; font-size:.9rem; font-weight:600; color:var(--teal); }
     .hp-field { position:absolute; left:-9999px; opacity:0; }
   </style>
 </head>
 <body>
-  <div id="wh-nav-mount" data-active="pulse" data-subtitle="NON-PARTISAN UK PARLIAMENT DATA"></div>
+  <div id="wh-site-header" data-active="pulse" data-subtitle="CIVIC ACTION BRIEF"></div>
   <main>
     <div class="kicker">DHSC CONSULTATION · CLOSES 14 JAN 2027</div>
     <h1>NHS Pension Scheme: Proposed Changes for April 2027</h1>
@@ -105,6 +107,7 @@
       <ul><li><a href="https://www.gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027" target="_blank" rel="noopener">GOV.UK consultation overview: NHS Pension Scheme proposed changes for April 2027</a></li><li><a href="https://www.gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027/proposed-changes-to-the-nhs-pension-scheme-for-april-2027-consultation-document" target="_blank" rel="noopener">Full HTML consultation document (proposals, statutory duties, and questions)</a></li><li><a href="https://consultations.dhsc.gov.uk/nhs-pension-scheme-proposed-changes-for-april-2027" target="_blank" rel="noopener">Direct DHSC online consultation survey (closes 14 January 2027, 23:59 GMT)</a></li></ul>
     </section>
   </main>
+  <div id="wh-site-footer" data-sources="GOV.UK DHSC Consultation · NHS Pension Scheme Regulations (1995/2008/2015) · Finance Act 2026"></div>
 
   <script>
     (function () {

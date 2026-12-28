@@ -145,6 +145,8 @@
               <a href="/spend/">Council Spend</a>
               <a href="/uk-bill/">UK Bill</a>
               <a href="/tools/grid-curtailment/">Grid Costs</a>
+              <a href="/tracker/">Tracker</a>
+              <a href="/embed/">Embed</a>
               <a href="/#videos">YouTube Videos</a>
             </nav>
             <p class="wh-footer-meta">
@@ -171,7 +173,7 @@
   }
 
   function boot() {
-    const headerMount = document.getElementById("wh-site-header");
+    const headerMount = document.getElementById("wh-site-header") || document.getElementById("wh-nav-mount");
     if (headerMount) renderHeader(headerMount);
     const footerMount = document.getElementById("wh-site-footer");
     if (footerMount) renderFooter(footerMount);

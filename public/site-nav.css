@@ -364,7 +364,7 @@ html[data-theme="civic"] {
   color: var(--wh-nav-teal);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .wh-nav-desktop {
     display: none;
   }
