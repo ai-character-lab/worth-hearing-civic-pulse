@@ -190,3 +190,57 @@ test("Cloudflare Worker redirects pulse.worthhearing.co.uk/ to /pulse/", async (
   assert.equal(res.status, 301);
   assert.equal(res.headers.get("Location"), "https://worthhearing.co.uk/pulse/");
 });
+
+test("POST /api/waitlist accepts outcome_alert and skips DB on honeypot", async () => {
+  const calls = [];
+  const mockDb = {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async run() {
+              calls.push({ sql, args });
+              return { success: true };
+            },
+          };
+        },
+      };
+    },
+  };
+
+  const req = new Request("https://worthhearing.co.uk/api/waitlist", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: "https://worthhearing.co.uk" },
+    body: JSON.stringify({
+      email: "reader@example.org.uk",
+      interest_tier: "outcome_alert",
+      org_type: "citizen",
+      topics_interest: "nhs-pension-2027",
+      source_page: "/action/nhs-pension-2027/",
+      company_url: "",
+    }),
+  });
+  const res = await worker.fetch(req, { DB: mockDb }, {});
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.match(body.message, /Alert set/i);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].args[1], "outcome_alert");
+  assert.equal(calls[0].args[3], "nhs-pension-2027");
+  assert.equal(calls[0].args[4], "/action/nhs-pension-2027/");
+
+  calls.length = 0;
+  const hpReq = new Request("https://worthhearing.co.uk/api/waitlist", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: "bot@example.com",
+      interest_tier: "outcome_alert",
+      company_url: "https://spam.example",
+    }),
+  });
+  const hpRes = await worker.fetch(hpReq, { DB: mockDb }, {});
+  assert.equal(hpRes.status, 200);
+  assert.equal(calls.length, 0);
+});

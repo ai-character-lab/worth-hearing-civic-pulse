@@ -12,7 +12,7 @@ const WH_ALLOWED_EVENTS = new Set([
   "embed_view",
   "waitlist_signup",
 ]);
-const WH_ALLOWED_TIERS = new Set(["weekly_briefing", "watchdog_pro", "both"]);
+const WH_ALLOWED_TIERS = new Set(["weekly_briefing", "outcome_alert", "watchdog_pro", "both"]);
 const WH_ALLOWED_ORGS = new Set(["citizen", "charity", "media", "trade_body", "business", "council", "academic", "other"]);
 const WH_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const WH_BOT_UA_RE = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|headless|curl|wget|python-requests/i;
@@ -270,9 +270,12 @@ export default {
       )
         .bind(day, tier)
         .run();
+      const confirmMsg = tier === "outcome_alert"
+        ? "Alert set. We'll email you a single neutral update when the official outcome or next milestone drops (zero spam, unsubscribe anytime)."
+        : "You're on the list — we'll email you neutral primary-source briefings as they publish (zero spam, unsubscribe anytime).";
       return jsonResponse({
         ok: true,
-        message: "You're on the list — we'll email you once the weekly neutral briefing launches (no spam, unsubscribe anytime).",
+        message: confirmMsg,
       }, 200, {}, request);
     }
 

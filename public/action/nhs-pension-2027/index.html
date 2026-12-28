@@ -34,6 +34,15 @@
     .card ul { margin:0; padding-left:18px; display:grid; gap:7px; color:#AEB6C4; }
     .card a { color:#4EA8A2; text-decoration:underline; }
     .note { font-size:.86rem; color:#AEB6C4; margin-top:8px; }
+    .alert-card { background:#181C24; border:2px solid #4EA8A2; border-radius:8px; padding:18px 20px; margin-bottom:18px; }
+    .alert-card h2 { margin:0 0 6px; font-size:1.08rem; }
+    .alert-card p { margin:0 0 12px; color:#AEB6C4; font-size:.93rem; }
+    .alert-form { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .alert-form input, .alert-form select { padding:9px 11px; border:1px solid #2A3140; border-radius:6px; background:#111318; color:#F3F5F8; font-size:.92rem; }
+    .alert-form input[type=email] { min-width:220px; flex:1; }
+    .alert-form button { background:#4EA8A2; color:#0D1214; border:0; padding:10px 16px; border-radius:6px; font-weight:800; cursor:pointer; }
+    .alert-msg { margin-top:8px; font-size:.9rem; font-weight:600; color:#4EA8A2; }
+    .hp-field { position:absolute; left:-9999px; opacity:0; }
   </style>
 </head>
 <body>
@@ -71,6 +80,26 @@
       <p class="note">Please write briefly in your own words rather than copying a template. Original submissions carry far more weight with committees and officials.</p>
     </section>
 
+    <section class="alert-card" id="outcome-alert" aria-label="Outcome email alert">
+      <h2>Get notified when the outcome drops</h2>
+      <p>Get a single neutral email when DHSC publishes the consultation response or lays the April 2027 regulations. Zero spam, unsubscribe anytime.</p>
+      <form class="alert-form" id="outcomeAlertForm">
+        <input type="email" id="oaEmail" required placeholder="you@example.org.uk" aria-label="Email address">
+        <select id="oaOrg" aria-label="Reader type">
+          <option value="citizen">Citizen</option>
+          <option value="charity">Charity / NGO</option>
+          <option value="media">Media / Journalist</option>
+          <option value="trade_body">Trade Body / Business</option>
+          <option value="council">Local Council / Community</option>
+          <option value="academic">Research / Academic</option>
+          <option value="other">Other</option>
+        </select>
+        <input class="hp-field" type="text" id="oaHp" name="company_url" tabindex="-1" autocomplete="off">
+        <button type="submit">Notify me</button>
+      </form>
+      <div class="alert-msg" id="oaMsg" role="status" aria-live="polite"></div>
+    </section>
+
     <section class="card">
       <h2>Primary sources</h2>
       <ul><li><a href="https://www.gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027" target="_blank" rel="noopener">GOV.UK consultation overview: NHS Pension Scheme proposed changes for April 2027</a></li><li><a href="https://www.gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027/proposed-changes-to-the-nhs-pension-scheme-for-april-2027-consultation-document" target="_blank" rel="noopener">Full HTML consultation document (proposals, statutory duties, and questions)</a></li><li><a href="https://consultations.dhsc.gov.uk/nhs-pension-scheme-proposed-changes-for-april-2027" target="_blank" rel="noopener">Direct DHSC online consultation survey (closes 14 January 2027, 23:59 GMT)</a></li></ul>
@@ -104,6 +133,32 @@
             ? 'Closes ' + dp.getAttribute('data-closes') + ' (' + days + ' days left)'
             : 'Closed ' + dp.getAttribute('data-closes');
         }
+      }
+      var oaForm = document.getElementById('outcomeAlertForm');
+      if (oaForm) {
+        oaForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var msg = document.getElementById('oaMsg');
+          msg.textContent = 'Saving…';
+          fetch('/api/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: document.getElementById('oaEmail').value,
+              interest_tier: 'outcome_alert',
+              org_type: document.getElementById('oaOrg').value,
+              topics_interest: 'nhs-pension-2027',
+              source_page: '/action/nhs-pension-2027/',
+              company_url: document.getElementById('oaHp').value
+            })
+          })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (res) {
+              msg.textContent = res.j.message || res.j.error || (res.ok ? 'Alert set.' : 'Could not save.');
+              if (res.ok) oaForm.reset();
+            })
+            .catch(function () { msg.textContent = 'Network error — please try again.'; });
+        });
       }
     })();
   </script>
