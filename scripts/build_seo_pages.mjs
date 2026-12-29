@@ -117,11 +117,24 @@ function baseHead({ title, description, canonical, ogImage = `${DOMAIN}/og-pulse
 function signalScript(eventType, targetKey) {
   return `  <script>
     (function () {
+      function resolveSrc(fb) {
+        try {
+          var p = new URLSearchParams(window.location.search).get('src');
+          if (p && /^[a-z0-9_-]{1,40}$/i.test(p)) {
+            var c = p.toLowerCase();
+            sessionStorage.setItem('wh_src', c);
+            return c;
+          }
+          var s = sessionStorage.getItem('wh_src');
+          if (s && /^[a-z0-9_-]{1,40}$/i.test(s)) return s;
+        } catch (e) {}
+        return fb;
+      }
       try {
         fetch('/api/signal', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event_type: ${JSON.stringify(eventType)}, target_key: ${JSON.stringify(targetKey)}, source: 'web' }),
+          body: JSON.stringify({ event_type: ${JSON.stringify(eventType)}, target_key: ${JSON.stringify(targetKey)}, source: resolveSrc('web') }),
           keepalive: true
         }).catch(function () {});
       } catch (e) {}
@@ -196,6 +209,13 @@ const actionHubHtml = `${baseHead({
         <h2>NHS Pension Scheme: Proposed Changes for April 2027</h2>
         <p>Four technical DHSC amendments across the 1995, 2008, and 2015 NHS Pension regulations. Member benefits stay unchanged; includes survivor and opt-out rules.</p>
         <span class="act-cta">Read guide &amp; respond (worthhearing.co.uk/nhs) →</span>
+      </a>
+
+      <a class="act-card" href="/action/crown-hosting/">
+        <span class="act-pill">FOI Due 26 Jan 2027</span>
+        <h2>Crown Hosting £178m Deal &amp; Cabinet Office Exit</h2>
+        <p>Ark Data Centres acquired the Cabinet Office's 25.1% stake 22 days after a £178m Home Office contract. Read the Companies House trail, draft an MP question, and get the FOI reply.</p>
+        <span class="act-cta">Read brief &amp; FOI alert (worthhearing.co.uk/crown) →</span>
       </a>
 
       <a class="act-card" href="/action/council-transparency/">
@@ -295,6 +315,13 @@ const linksHtml = `${baseHead({
           </div>
           <span class="l-arrow">→</span>
         </a>
+        <a class="l-card hot" data-lkey="crown-hosting" href="/action/crown-hosting/">
+          <div>
+            <strong>Crown Hosting £178m Deal &amp; FOI Brief</strong>
+            <span>FOI reply due 26 Jan 2027 · Companies House trail &amp; alert</span>
+          </div>
+          <span class="l-arrow">→</span>
+        </a>
         <a class="l-card hot" data-lkey="council-transparency" href="/action/council-transparency/">
           <div>
             <strong>Defend Council Spend Transparency</strong>
@@ -370,13 +397,27 @@ const linksHtml = `${baseHead({
   <script src="/site-nav.js"></script>
   <script>
     (function () {
+      function resolveSrc(fb) {
+        try {
+          var p = new URLSearchParams(window.location.search).get('src');
+          if (p && /^[a-z0-9_-]{1,40}$/i.test(p)) {
+            var c = p.toLowerCase();
+            sessionStorage.setItem('wh_src', c);
+            return c;
+          }
+          var s = sessionStorage.getItem('wh_src');
+          if (s && /^[a-z0-9_-]{1,40}$/i.test(s)) return s;
+        } catch (e) {}
+        return fb;
+      }
+      var activeSrc = resolveSrc('links');
       document.querySelectorAll('[data-lkey]').forEach(function (el) {
         el.addEventListener('click', function () {
           try {
             fetch('/api/signal', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ event_type: 'links_click', target_key: el.getAttribute('data-lkey'), source: 'links' }),
+              body: JSON.stringify({ event_type: 'links_click', target_key: el.getAttribute('data-lkey'), source: activeSrc }),
               keepalive: true
             }).catch(function () {});
           } catch (e) {}
@@ -873,6 +914,7 @@ const coreUrls = [
   { loc: `${DOMAIN}/tracker/`, lastmod: TODAY, changefreq: "weekly", priority: "0.95" },
   { loc: `${DOMAIN}/action/`, lastmod: TODAY, changefreq: "weekly", priority: "0.9" },
   { loc: `${DOMAIN}/action/nhs-pension-2027/`, lastmod: TODAY, changefreq: "weekly", priority: "0.9" },
+  { loc: `${DOMAIN}/action/crown-hosting/`, lastmod: TODAY, changefreq: "weekly", priority: "0.9" },
   { loc: `${DOMAIN}/action/council-transparency/`, lastmod: TODAY, changefreq: "weekly", priority: "0.9" },
   { loc: `${DOMAIN}/embed/`, lastmod: "2026-12-26", changefreq: "monthly", priority: "0.8" },
   { loc: `${DOMAIN}/embed/grid/`, lastmod: "2026-12-26", changefreq: "monthly", priority: "0.6" },

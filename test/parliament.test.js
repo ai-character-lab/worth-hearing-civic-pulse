@@ -232,6 +232,27 @@ test("POST /api/waitlist accepts outcome_alert and skips DB on honeypot", async 
   assert.equal(calls[0].args[1], "outcome_alert");
   assert.equal(calls[0].args[3], "nhs-pension-2027");
   assert.equal(calls[0].args[4], "/action/nhs-pension-2027/");
+  assert.equal(calls[1].args[1], "nhs-pension-2027");
+  assert.equal(calls[1].args[2], "web");
+
+  calls.length = 0;
+  const srcReq = new Request("https://worthhearing.co.uk/api/waitlist", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: "https://worthhearing.co.uk" },
+    body: JSON.stringify({
+      email: "press@example.org.uk",
+      interest_tier: "outcome_alert",
+      org_type: "media",
+      topics_interest: "crown-hosting",
+      source_page: "/action/crown-hosting/",
+      source: "outreach-media",
+      company_url: "",
+    }),
+  });
+  const srcRes = await worker.fetch(srcReq, { DB: mockDb }, {});
+  assert.equal(srcRes.status, 200);
+  assert.equal(calls[1].args[1], "crown-hosting");
+  assert.equal(calls[1].args[2], "outreach-media");
 
   calls.length = 0;
   const hpReq = new Request("https://worthhearing.co.uk/api/waitlist", {
@@ -286,11 +307,51 @@ test("short vanity redirects preserve query strings", async () => {
     ["/grid/?src=yt", "https://worthhearing.co.uk/tools/grid-curtailment/?src=yt"],
     ["/nhs", "https://worthhearing.co.uk/action/nhs-pension-2027/"],
     ["/council/", "https://worthhearing.co.uk/action/council-transparency/"],
+    ["/crown", "https://worthhearing.co.uk/action/crown-hosting/"],
+    ["/crown/?src=yt", "https://worthhearing.co.uk/action/crown-hosting/?src=yt"],
   ]) {
     const res = await worker.fetch(new Request(`https://worthhearing.co.uk${src}`), {}, {});
     assert.equal(res.status, 301, `${src} must return 301`);
     assert.equal(res.headers.get("Location"), dst, `${src} location mismatch`);
   }
+});
+
+test("POST /api/signal accepts personal_check_use and tool_interact", async () => {
+  const calls = [];
+  const mockDb = {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async run() {
+              calls.push({ sql, args });
+              return { success: true };
+            },
+          };
+        },
+      };
+    },
+  };
+  for (const [ev, target, src] of [
+    ["personal_check_use", "nhs-pension-2027", "community-reddit"],
+    ["tool_interact", "grid-curtailment", "yt"],
+  ]) {
+    const res = await worker.fetch(
+      new Request("https://worthhearing.co.uk/api/signal", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0" },
+        body: JSON.stringify({ event_type: ev, target_key: target, source: src }),
+      }),
+      { DB: mockDb },
+      {}
+    );
+    assert.equal(res.status, 204, `${ev} should return 204`);
+  }
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].args[1], "personal_check_use");
+  assert.equal(calls[0].args[3], "community-reddit");
+  assert.equal(calls[1].args[1], "tool_interact");
+  assert.equal(calls[1].args[3], "yt");
 });
 
 test("every public HTML page has CF Web Analytics beacon and no personal PII", () => {
@@ -326,6 +387,7 @@ test("sitemap.xml indexes core tools, actions, councils, and all 650 MPs", () =>
   for (const needle of [
     "https://worthhearing.co.uk/action/",
     "https://worthhearing.co.uk/action/nhs-pension-2027/",
+    "https://worthhearing.co.uk/action/crown-hosting/",
     "https://worthhearing.co.uk/action/council-transparency/",
     "https://worthhearing.co.uk/links/",
     "https://worthhearing.co.uk/mp/",
@@ -333,6 +395,19 @@ test("sitemap.xml indexes core tools, actions, councils, and all 650 MPs", () =>
     "https://worthhearing.co.uk/tools/grid-curtailment/",
   ]) {
     assert.ok(xml.includes(needle), `sitemap.xml missing ${needle}`);
+  }
+});
+
+test("action pages include personal_check and wh_src attribution", () => {
+  const testDir = path.dirname(fileURLToPath(import.meta.url));
+  for (const slug of ["nhs-pension-2027", "crown-hosting"]) {
+    const html = fs.readFileSync(
+      path.join(testDir, "..", "public", "action", slug, "index.html"),
+      "utf8"
+    );
+    assert.match(html, /personal_check_use/, `${slug} missing personal_check_use`);
+    assert.match(html, /wh_src/, `${slug} missing wh_src attribution`);
+    assert.match(html, /id="outcome-alert"/, `${slug} missing #outcome-alert`);
   }
 });
 

@@ -1,0 +1,69 @@
+{
+  "slug": "crown-hosting",
+  "kicker": "PUBLIC FOI · DUE 26 JAN 2027",
+  "title": "Crown Hosting £178m Deal & Cabinet Office Exit (Co. No. 09274699)",
+  "summary": "On 19 November 2026, Ark Data Centres acquired the Cabinet Office's 25.1% shareholding in Crown Hosting Data Centres Limited, 22 days after a £178m Home Office 7-year contract. No sale price was published and no Written Ministerial Statement was filed.",
+  "closes_at": "2027-01-26",
+  "primary_cta_label": "Follow public FOI on WhatDoTheyKnow",
+  "primary_cta_url": "https://www.whatdotheyknow.com/request/crown_hosting_shareholding",
+  "primary_event_type": "consult_click",
+  "secondary_cta_label": "Look up your MP to ask a question",
+  "secondary_cta_url": "/mp/",
+  "personal_check": {
+    "heading": "What do you want Parliament or the Cabinet Office to clarify?",
+    "intro": "Pick the governance angles that matter to you to build a short plain-English question for your MP or select committee.",
+    "options": [
+      {
+        "id": "sale-price",
+        "label": "Undisclosed exit price vs £1.8m put option",
+        "impact": "Cabinet Office accounts put the 25.1% stake at £0.6m book value and £1.8m put option as of 31 March 2026, while FY25-26 Note 13 discloses no sale price.",
+        "point": "Please ask the Cabinet Office to publish the exact cash price received for the 25.1% Crown Hosting stake sold on 19 November 2026 and confirm whether it matched the March 2026 £1.8m put option valuation."
+      },
+      {
+        "id": "no-wms",
+        "label": "Zero Written Ministerial Statements filed",
+        "impact": "Previous Cabinet Office joint-venture exits (AXELOS in 2021 at ~£175m and SSCL in 2023 at £82.3m) were announced to Parliament; zero WMS appear for Crown Hosting.",
+        "point": "Please ask why no Written Ministerial Statement informed Parliament of the 19 November 2026 Crown Hosting exit, unlike prior Cabinet Office JV exits such as AXELOS (2021) and SSCL (2023)."
+      },
+      {
+        "id": "sovereign-hosting",
+        "label": "Governance over sensitive UK hosting under sole private ownership",
+        "impact": "The £178m 7-year Home Office award covers border security, the Police National Computer, and core intelligence environments, now hosted via a wholly Ark-owned entity.",
+        "point": "Please ask what contractual safeguards replace the government's former blocking minority and board seat over Crown Hosting following the £178m Home Office contract award."
+      }
+    ]
+  },
+  "arguments_for": [
+    "Crown Hosting Data Centres is a thin pass-through vehicle: £76.32m of its £80.47m FY25-26 turnover (94.8%) was passed directly to Ark Data Centres under Note 14 of its statutory accounts.",
+    "As of 31 March 2026, Cabinet Office accounts valued the 25.1% stake at £0.6m book value with a £1.8m put option, so the core question is public disclosure rather than a claim of undervaluation alone.",
+    "Public-sector agencies can still manage suppliers through contract clauses, security vetting, and procurement frameworks without holding a minority joint-venture equity stake."
+  ],
+  "concerns_raised": [
+    "The Cabinet Office exited its 25.1% stake on 19 November 2026, just 22 days after the Home Office signed a £178m 7-year non-competed contract covering border security, the Police National Computer, and core intelligence environments.",
+    "Nominee director Ed Clift resigned on the same day as the share sale, three months after appointment, leaving Ark Data Centres as sole shareholder with government's blocking minority removed.",
+    "No sale price appears in FY25-26 Accounts Note 13 (filed 21 December 2026) and zero Written Ministerial Statements appear in Parliament's API between 15 November and 28 December 2026, despite reported ~$5bn sale talks involving Ark."
+  ],
+  "questions_to_consider": [
+    "Did the Cabinet Office obtain the £1.8m put option price, less, or more on 19 November 2026, and were independent valuations obtained?",
+    "Why was Parliament not notified via a Written Ministerial Statement when a government JV hosting critical policing and border systems moved to 100% private ownership?",
+    "What parent-chain ownership transparency applies given Note 15 traces control to Ark Capital Partners I LP Inc. in the Isle of Man?"
+  ],
+  "alert_due_label": "FOI REPLY · DUE 26 JAN 2027",
+  "alert_heading": "Get the Cabinet Office's Crown Hosting FOI reply the day it lands",
+  "alert_prompt": "A public FOI was filed on 28 December 2026 asking for the undisclosed exit price. Leave your email for one neutral receipt the day the response drops (statutory deadline: 26 Jan 2027).",
+  "alert_cta_label": "Send me the FOI reply",
+  "sources": [
+    {
+      "label": "Companies House: Crown Hosting Data Centres Limited (09274699) filings (PSC07, PSC05, TM01, FY25-26 Accounts Note 13)",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/09274699/filing-history"
+    },
+    {
+      "label": "WhatDoTheyKnow public FOI: Crown Hosting shareholding (filed 28 Dec 2026)",
+      "url": "https://www.whatdotheyknow.com/request/crown_hosting_shareholding"
+    },
+    {
+      "label": "UK Parliament Written Statements archive",
+      "url": "https://questions-statements.parliament.uk/written-statements"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "nhs-pension-2027",
+  "kicker": "DHSC CONSULTATION · CLOSES 14 JAN 2027",
+  "title": "NHS Pension Scheme: Proposed Changes for April 2027",
+  "summary": "Plain-English guide to four technical amendments proposed by the Department of Health and Social Care across the 1995, 2008, and 2015 NHS Pension Scheme regulations. Member benefit entitlements remain unchanged; responses close at 23:59 GMT on 14 January 2027.",
+  "closes_at": "2027-01-14",
+  "primary_cta_label": "Respond on DHSC survey",
+  "primary_cta_url": "https://consultations.dhsc.gov.uk/nhs-pension-scheme-proposed-changes-for-april-2027",
+  "primary_event_type": "consult_click",
+  "secondary_cta_label": "Look up your MP & record",
+  "secondary_cta_url": "/mp/",
+  "personal_check": {
+    "heading": "Check which April 2027 rules affect you (10 seconds)",
+    "intro": "Select what applies to you to see the specific proposed changes and plain-English points to adapt in your own words before 14 January.",
+    "options": [
+      {
+        "id": "nhs-staff",
+        "label": "NHS Pension member (1995, 2008, or 2015 scheme)",
+        "impact": "Core member benefit entitlements stay unchanged; technical McCloud remedy, Injury Benefits, and AVC updates clarify designated persons and overpayment recovery.",
+        "point": "As an NHS Pension member, I would value clearer guidance on how the McCloud remedy and AVC technical amendments handle designated persons and overpayment recovery timelines."
+      },
+      {
+        "id": "unmarried-partner",
+        "label": "Unmarried cohabiting partner or nominated beneficiary",
+        "impact": "From 6 April 2027, certain non-exempt lump sum death benefits enter Inheritance Tax scope (generally 40% above tax-free thresholds). Surviving spouses and civil partners stay exempt.",
+        "point": "Please assess the equality impact on unmarried cohabiting partners and nominated beneficiaries when lump sum death benefits enter Inheritance Tax scope, and confirm clear HMRC withholding-notice timelines for NHSBSA and families."
+      },
+      {
+        "id": "non-central-employer",
+        "label": "Local council, university medical school, or MoD NHS employer",
+        "impact": "Statutory employer contribution rate drops from 23.7% to 15.5% (+0.08% admin charge), shifting effective costs differently for non-centrally-funded bodies compared with centrally funded trusts.",
+        "point": "For non-centrally-funded employing authorities such as local councils or university medical schools, please publish clear transition impacts for the new 15.58% total employer rate on local budgets and staffing."
+      },
+      {
+        "id": "bereaved-leave",
+        "label": "Took Bereaved Partner's Paternity Leave (since 6 Apr 2026)",
+        "impact": "Proposals grant day-one pensionable service recognition retrospective to 6 April 2026 and up to 2 weeks of statutory bereavement leave from 6 April 2027.",
+        "point": "Please set out a simple, clearly communicated retrospective opt-in route for staff who took Bereaved Partner's Paternity Leave between 6 April 2026 and 5 April 2027."
+      }
+    ]
+  },
+  "arguments_for": [
+    "Aligns NHS Pension and AVC regulations with Finance Act 2026 (s.68) and SI 2026/818 ahead of 6 April 2027, clarifying HMRC withholding notices and protecting NHSBSA from joint inheritance tax liability.",
+    "Implements the 2024 Government Actuary's Department valuation (completed 3 July 2026), cutting the statutory employer contribution rate from 23.7% to 15.5% (+0.08% admin charge) without reducing member benefits.",
+    "Grants day-one pensionable service recognition for Bereaved Partner's Paternity Leave (retrospective to 6 April 2026) and up to 2 weeks of statutory bereavement leave (from 6 April 2027, subject to commencement).",
+    "Resolves technical gaps in the McCloud public service pensions remedy and Injury Benefits regulations around designated persons for deceased members and overpayment recovery."
+  ],
+  "concerns_raised": [
+    "Bringing certain non-exempt lump sum death benefits into scope of inheritance tax (generally 40% above tax-free thresholds) affects unmarried qualifying partners, nominated beneficiaries, and estates; surviving spouses and civil partners remain exempt.",
+    "About 5.2 percentage points of the 8.2-point drop in the statutory employer rate comes from HM Treasury's SCAPE discount rate change rather than lower cash pensions paid out; fully funded NHS employers keep paying 14.3% (14.38% incl. admin) as the central top-up falls to 1.2%.",
+    "Employers without full central funding support (including local councils, county councils, university medical schools, and the Ministry of Defence) face a different effective shift at 15.58% total.",
+    "The 8-week consultation window spans December and early January, leaving NHS staff, unions, and bereaved families limited time to review the draft amending regulations before 14 January 2027."
+  ],
+  "questions_to_consider": [
+    "Do the draft regulations give NHSBSA, personal representatives, and beneficiaries clear enough timelines when HMRC issues a withholding notice on a lump sum death benefit?",
+    "If you work in a non-centrally-funded NHS employing authority (such as a local council or university medical school), how does the new 15.58% rate affect local budgets and staffing?",
+    "Is the retrospective opt-in route clear for staff who took Bereaved Partner's Paternity Leave between 6 April 2026 and 5 April 2027?",
+    "Are there any equality impacts by age, sex, or marital status (especially for cohabiting unmarried partners) that DHSC should consider further before laying the final regulations?"
+  ],
+  "alert_due_label": "CONSULTATION CLOSES 14 JAN 2027",
+  "alert_heading": "Get DHSC's final NHS Pension verdict & 1-page April 2027 summary",
+  "alert_prompt": "One neutral email the day DHSC publishes its consultation response and lays the April 2027 amending regulations. Zero spam, unsubscribe anytime.",
+  "alert_cta_label": "Send me the DHSC verdict",
+  "sources": [
+    {
+      "label": "GOV.UK consultation overview: NHS Pension Scheme proposed changes for April 2027",
+      "url": "https://www.gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027"
+    },
+    {
+      "label": "Full HTML consultation document (proposals, statutory duties, and questions)",
+      "url": "https://www.gov.uk/government/consultations/nhs-pension-scheme-proposed-changes-for-april-2027/proposed-changes-to-the-nhs-pension-scheme-for-april-2027-consultation-document"
+    },
+    {
+      "label": "Direct DHSC online consultation survey (closes 14 January 2027, 23:59 GMT)",
+      "url": "https://consultations.dhsc.gov.uk/nhs-pension-scheme-proposed-changes-for-april-2027"
+    }
+  ]
+}

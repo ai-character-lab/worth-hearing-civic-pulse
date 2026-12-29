@@ -224,11 +224,24 @@
   </script>
   <script>
     (function () {
+      function resolveSrc(fb) {
+        try {
+          var p = new URLSearchParams(window.location.search).get('src');
+          if (p && /^[a-z0-9_-]{1,40}$/i.test(p)) {
+            var c = p.toLowerCase();
+            sessionStorage.setItem('wh_src', c);
+            return c;
+          }
+          var s = sessionStorage.getItem('wh_src');
+          if (s && /^[a-z0-9_-]{1,40}$/i.test(s)) return s;
+        } catch (e) {}
+        return fb;
+      }
       try {
         fetch('/api/signal', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event_type: "mp_view", target_key: "adam-dance", source: 'web' }),
+          body: JSON.stringify({ event_type: "mp_view", target_key: "adam-dance", source: resolveSrc('web') }),
           keepalive: true
         }).catch(function () {});
       } catch (e) {}

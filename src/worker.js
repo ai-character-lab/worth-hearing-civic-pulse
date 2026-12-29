@@ -15,6 +15,8 @@ const WH_ALLOWED_EVENTS = new Set([
   "council_view",
   "links_click",
   "live_bridge_click",
+  "personal_check_use",
+  "tool_interact",
 ]);
 const LIVE_STREAM_URL = "https://www.youtube.com/watch?v=Yw3fS8j08SE";
 const WH_ALLOWED_TIERS = new Set(["weekly_briefing", "outcome_alert", "watchdog_pro", "both"]);
@@ -276,6 +278,8 @@ export default {
       "/nhs/": "/action/nhs-pension-2027/",
       "/council": "/action/council-transparency/",
       "/council/": "/action/council-transparency/",
+      "/crown": "/action/crown-hosting/",
+      "/crown/": "/action/crown-hosting/",
     };
     if (Object.prototype.hasOwnProperty.call(SHORT_REDIRECTS, url.pathname)) {
       return Response.redirect(`${url.origin}${SHORT_REDIRECTS[url.pathname]}${url.search}`, 301);
@@ -346,6 +350,8 @@ export default {
       const org = WH_ALLOWED_ORGS.has(orgRaw) ? orgRaw : "citizen";
       const topics = String(body?.topics_interest || "").trim().slice(0, 200);
       const srcPage = String(body?.source_page || "/").trim().slice(0, 120);
+      const srcRaw = String(body?.source || "web").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "web";
+      const signalTarget = (topics || tier).slice(0, 120);
       const now = new Date().toISOString();
       await env.DB.prepare(
         `INSERT INTO briefing_waitlist (email, interest_tier, org_type, topics_interest, source_page, created_at)
@@ -361,10 +367,10 @@ export default {
       const day = now.slice(0, 10);
       await env.DB.prepare(
         `INSERT INTO site_signals (day, event_type, target_key, source, count)
-         VALUES (?1, 'waitlist_signup', ?2, 'web', 1)
+         VALUES (?1, 'waitlist_signup', ?2, ?3, 1)
          ON CONFLICT(day, event_type, target_key, source) DO UPDATE SET count = count + 1`
       )
-        .bind(day, tier)
+        .bind(day, signalTarget, srcRaw)
         .run();
       const confirmMsg = tier === "outcome_alert"
         ? "Alert set. We'll email you a single neutral update when the official outcome or next milestone drops (zero spam, unsubscribe anytime)."

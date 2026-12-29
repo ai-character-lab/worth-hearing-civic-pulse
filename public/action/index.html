@@ -55,6 +55,13 @@
         <span class="act-cta">Read guide &amp; respond (worthhearing.co.uk/nhs) →</span>
       </a>
 
+      <a class="act-card" href="/action/crown-hosting/">
+        <span class="act-pill">FOI Due 26 Jan 2027</span>
+        <h2>Crown Hosting £178m Deal &amp; Cabinet Office Exit</h2>
+        <p>Ark Data Centres acquired the Cabinet Office's 25.1% stake 22 days after a £178m Home Office contract. Read the Companies House trail, draft an MP question, and get the FOI reply.</p>
+        <span class="act-cta">Read brief &amp; FOI alert (worthhearing.co.uk/crown) →</span>
+      </a>
+
       <a class="act-card" href="/action/council-transparency/">
         <span class="act-pill">Closes 8 Feb 2027</span>
         <h2>Defend Council Spend Transparency</h2>
@@ -82,11 +89,24 @@
   <script src="/site-nav.js"></script>
   <script>
     (function () {
+      function resolveSrc(fb) {
+        try {
+          var p = new URLSearchParams(window.location.search).get('src');
+          if (p && /^[a-z0-9_-]{1,40}$/i.test(p)) {
+            var c = p.toLowerCase();
+            sessionStorage.setItem('wh_src', c);
+            return c;
+          }
+          var s = sessionStorage.getItem('wh_src');
+          if (s && /^[a-z0-9_-]{1,40}$/i.test(s)) return s;
+        } catch (e) {}
+        return fb;
+      }
       try {
         fetch('/api/signal', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event_type: "action_view", target_key: "action-hub", source: 'web' }),
+          body: JSON.stringify({ event_type: "action_view", target_key: "action-hub", source: resolveSrc('web') }),
           keepalive: true
         }).catch(function () {});
       } catch (e) {}
