@@ -14,7 +14,9 @@ const WH_ALLOWED_EVENTS = new Set([
   "mp_view",
   "council_view",
   "links_click",
+  "live_bridge_click",
 ]);
+const LIVE_STREAM_URL = "https://www.youtube.com/watch?v=Yw3fS8j08SE";
 const WH_ALLOWED_TIERS = new Set(["weekly_briefing", "outcome_alert", "watchdog_pro", "both"]);
 const WH_ALLOWED_ORGS = new Set(["citizen", "charity", "media", "trade_body", "business", "council", "academic", "other"]);
 const WH_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -119,6 +121,75 @@ async function handleGrid(url, ctx) {
   return res;
 }
 
+function parseCommonsAnnunciator(payload) {
+  const slides = Array.isArray(payload?.slides) ? payload.slides : [];
+  const textLines = [];
+  for (const slide of slides) {
+    const lines = [...(slide?.lines ?? [])].sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0));
+    for (const ln of lines) {
+      const txt = String(ln?.content || "").replace(/\s+/g, " ").trim();
+      if (txt) textLines.push(txt);
+    }
+  }
+  const combined = textLines.join(" · ").trim();
+  const isDivision = /\bDIVISION\b/i.test(combined);
+  const isAdjourned =
+    !combined ||
+    Boolean(payload?.annunciatorDisabled) ||
+    /\b(HOUSE ADJOURNED|ADJOURNED|WILL SIT|NOT SITTING|NO SITTING)\b/i.test(combined);
+
+  let commonsStatus = "SITTING";
+  if (isDivision) commonsStatus = "DIVISION";
+  else if (isAdjourned) commonsStatus = "ADJOURNED";
+
+  return {
+    commons_status: commonsStatus,
+    heading: (textLines[0] || "House of Commons").slice(0, 72),
+  };
+}
+
+async function handleChamberStatus(url, ctx) {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheKey = new Request(`${url.origin}/api/chamber-status`, { method: "GET" });
+  if (cache) {
+    const cached = await cache.match(cacheKey);
+    if (cached) return cached;
+  }
+
+  let status = { commons_status: "ADJOURNED", heading: "House of Commons" };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 3000);
+  try {
+    const res = await fetch("https://now-api.parliament.uk/api/Message/message/CommonsMain/current", {
+      signal: controller.signal,
+      headers: { Accept: "application/json", "User-Agent": "WorthHearingWeb/1.0 (+https://worthhearing.co.uk)" },
+    });
+    if (res.ok) {
+      const payload = await res.json();
+      status = parseCommonsAnnunciator(payload);
+    }
+  } catch {
+    // Fail open to ADJOURNED
+  } finally {
+    clearTimeout(timer);
+  }
+
+  const response = jsonResponse(
+    {
+      commons_status: status.commons_status,
+      heading: status.heading,
+      live_stream_url: LIVE_STREAM_URL,
+      checked_at: new Date().toISOString(),
+    },
+    200,
+    { "Cache-Control": "public, max-age=60, s-maxage=60" }
+  );
+  if (cache && ctx?.waitUntil) {
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  }
+  return response;
+}
+
 function resolveCorsOrigin(request) {
   const origin = request?.headers?.get("Origin") || "";
   if (!origin) return "";
@@ -208,6 +279,15 @@ export default {
     };
     if (Object.prototype.hasOwnProperty.call(SHORT_REDIRECTS, url.pathname)) {
       return Response.redirect(`${url.origin}${SHORT_REDIRECTS[url.pathname]}${url.search}`, 301);
+    }
+
+    // Temporary 302 redirect so future livestream Video ID rotations never stick in browser cache
+    if (url.pathname === "/live" || url.pathname === "/live/") {
+      return Response.redirect(LIVE_STREAM_URL, 302);
+    }
+
+    if (url.pathname === "/api/chamber-status") {
+      return handleChamberStatus(url, ctx);
     }
 
     if (url.pathname === "/api/grid") {

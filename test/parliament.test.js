@@ -335,3 +335,38 @@ test("sitemap.xml indexes core tools, actions, councils, and all 650 MPs", () =>
     assert.ok(xml.includes(needle), `sitemap.xml missing ${needle}`);
   }
 });
+
+test("/live redirects temporarily (302) to Worth Hearing Live", async () => {
+  for (const src of ["/live", "/live/"]) {
+    const res = await worker.fetch(new Request(`https://worthhearing.co.uk${src}`), {}, {});
+    assert.equal(res.status, 302, `${src} must return 302`);
+    assert.equal(res.headers.get("Location"), "https://www.youtube.com/watch?v=Yw3fS8j08SE");
+  }
+});
+
+test("/api/chamber-status parses annunciator and fails open to ADJOURNED", async () => {
+  const origFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify({ slides: [{ lines: [{ displayOrder: 1, content: "Prime Minister's Questions" }] }] }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    const okRes = await worker.fetch(new Request("https://worthhearing.co.uk/api/chamber-status"), {}, {});
+    assert.equal(okRes.status, 200);
+    const okData = await okRes.json();
+    assert.equal(okData.commons_status, "SITTING");
+    assert.equal(okData.heading, "Prime Minister's Questions");
+    assert.equal(okData.live_stream_url, "https://www.youtube.com/watch?v=Yw3fS8j08SE");
+
+    globalThis.fetch = async () => {
+      throw new Error("upstream down");
+    };
+    const errRes = await worker.fetch(new Request("https://worthhearing.co.uk/api/chamber-status"), {}, {});
+    assert.equal(errRes.status, 200);
+    const errData = await errRes.json();
+    assert.equal(errData.commons_status, "ADJOURNED");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});

@@ -57,10 +57,16 @@
     .mp-vote-pill { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .74rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; flex-shrink: 0; }
     .mp-vote-aye { background: rgba(16,185,129,0.18); color: #34D399; }
     .mp-vote-no { background: rgba(224,109,83,0.18); color: #E06D53; }
+    .mp-live-banner { display: none; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 11px 15px; border-radius: 9px; border: 1px solid rgba(224,109,83,0.65); background: rgba(224,109,83,0.11); color: inherit; text-decoration: none; font-size: .89rem; font-weight: 600; }
+    .mp-live-banner.visible { display: flex; }
+    .mp-live-banner:hover { border-color: #E06D53; }
+    .mp-live-arrow { color: #E06D53; font-weight: 700; flex-shrink: 0; }
     html[data-theme="light"] .mp-crumb a { color: #0F6E6A; }
     html[data-theme="light"] .mp-btn.primary { background: #0F6E6A; border-color: #0F6E6A; color: #FFFFFF; }
     html[data-theme="light"] .mp-vote-aye { color: #047857; }
     html[data-theme="light"] .mp-vote-no { color: #B63F26; }
+    html[data-theme="light"] .mp-live-banner { background: rgba(192,74,50,0.08); border-color: rgba(192,74,50,0.5); }
+    html[data-theme="light"] .mp-live-arrow { color: #B63F26; }
     @media (max-width: 560px) { .mp-bar-row { grid-template-columns: 105px 1fr 76px; gap: 7px; } }
   </style>
 </head>
@@ -84,6 +90,11 @@
         </div>
       </div>
     </section>
+
+    <a class="mp-live-banner" id="mpLiveBanner" data-live-bridge="kirsteen-sullivan" href="https://www.youtube.com/watch?v=Yw3fS8j08SE" target="_blank" rel="noopener">
+      <span>🔴 House of Commons Live Now — Watch &amp; type &ldquo;Kirsteen Sullivan&rdquo; or your postcode in chat</span>
+      <span class="mp-live-arrow" aria-hidden="true">↗</span>
+    </a>
 
     <section class="mp-sec" aria-label="IPSA business costs">
       <h2>IPSA Business Costs &amp; Expenses (2025-26)</h2>
@@ -139,6 +150,7 @@
         <a class="mp-btn" href="/spend/">Council Spend</a>
         <a class="mp-btn" href="/tools/grid-curtailment/">Grid Costs</a>
         <a class="mp-btn" href="/mp/">All 650 MPs</a>
+        <a class="mp-btn" data-live-bridge="kirsteen-sullivan" href="https://www.youtube.com/watch?v=Yw3fS8j08SE" target="_blank" rel="noopener">24/7 Live Tracker ↗</a>
       </div>
     </section>
   </main>
@@ -187,6 +199,27 @@
           document.getElementById('mpVotes').textContent = 'Live division feed temporarily unavailable.';
           document.getElementById('mpInterests').textContent = 'Live interests feed temporarily unavailable.';
         });
+      document.querySelectorAll('[data-live-bridge]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          try {
+            fetch('/api/signal', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ event_type: 'live_bridge_click', target_key: el.getAttribute('data-live-bridge'), source: 'mp-page' }),
+              keepalive: true
+            }).catch(function () {});
+          } catch (e) {}
+        });
+      });
+      fetch('/api/chamber-status')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var banner = document.getElementById('mpLiveBanner');
+          if (banner && d && (d.commons_status === 'SITTING' || d.commons_status === 'DIVISION')) {
+            banner.classList.add('visible');
+          }
+        })
+        .catch(function () {});
     })();
   </script>
   <script>

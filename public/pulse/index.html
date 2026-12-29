@@ -27,6 +27,20 @@
   <script>(function(){try{var t=localStorage.getItem("wh-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/site-nav.css" />
+  <style>
+    .wh-live-bridge { display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; padding: 10px 14px; border-radius: 9px; border: 1px solid var(--border, #262B36); background: var(--surface, #171A22); color: var(--text, #F4F6F9); text-decoration: none; font-size: .88rem; transition: border-color .15s ease; }
+    .wh-live-bridge:hover { border-color: var(--teal, #4EA8A2); }
+    .wh-live-bridge.is-live { border-color: rgba(224,109,83,0.65); background: rgba(224,109,83,0.09); }
+    .wh-live-badge { flex-shrink: 0; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(78,168,162,0.16); color: #4EA8A2; }
+    .wh-live-bridge.is-live .wh-live-badge { background: rgba(224,109,83,0.2); color: #E06D53; }
+    .wh-live-text { flex: 1; min-width: 0; line-height: 1.35; }
+    .wh-live-arrow { flex-shrink: 0; color: var(--teal, #4EA8A2); font-weight: 700; }
+    .wh-live-bridge.is-live .wh-live-arrow { color: #E06D53; }
+    html[data-theme="light"] .wh-live-badge { background: rgba(15,110,106,0.12); color: #0F6E6A; }
+    html[data-theme="light"] .wh-live-bridge.is-live { background: rgba(192,74,50,0.08); border-color: rgba(192,74,50,0.45); }
+    html[data-theme="light"] .wh-live-bridge.is-live .wh-live-badge,
+    html[data-theme="light"] .wh-live-bridge.is-live .wh-live-arrow { color: #B63F26; }
+  </style>
 </head>
 <body>
   <div id="wh-site-header" data-active="pulse" data-subtitle="UK PARLIAMENT CIVIC PULSE · LIVE"></div>
@@ -46,6 +60,12 @@
         <button class="btn btn-teal" id="refreshBtn" type="button">Refresh Live</button>
       </div>
     </section>
+
+    <a class="wh-live-bridge" id="whLiveBridge" href="https://www.youtube.com/watch?v=Yw3fS8j08SE" target="_blank" rel="noopener">
+      <span class="wh-live-badge" id="whLiveBadge">24/7 Live</span>
+      <span class="wh-live-text" id="whLiveText">24/7 Live Tracker · Type any UK postcode, MP or petition in chat on Worth Hearing Live</span>
+      <span class="wh-live-arrow" aria-hidden="true">↗</span>
+    </a>
 
     <section class="kpi-grid" id="kpiGrid" aria-label="Headline Westminster metrics">
       <article class="kpi-card skeleton"><div class="kpi-label">Loading live feeds…</div><div class="kpi-val">—</div></article>
@@ -156,6 +176,33 @@
 
   <script src="/site-nav.js"></script>
   <script type="module" src="/app.js"></script>
+  <script>
+    (function () {
+      var bridge = document.getElementById('whLiveBridge');
+      if (!bridge) return;
+      bridge.addEventListener('click', function () {
+        try {
+          fetch('/api/signal', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event_type: 'live_bridge_click', target_key: 'live-stream', source: 'pulse' }),
+            keepalive: true
+          }).catch(function () {});
+        } catch (e) {}
+      });
+      fetch('/api/chamber-status')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || (d.commons_status !== 'SITTING' && d.commons_status !== 'DIVISION')) return;
+          bridge.classList.add('is-live');
+          var badge = document.getElementById('whLiveBadge');
+          var text = document.getElementById('whLiveText');
+          if (badge) badge.textContent = d.commons_status === 'DIVISION' ? 'DIVISION LIVE' : 'LIVE NOW';
+          if (text) text.textContent = 'House of Commons sitting: ' + String(d.heading || 'Live Chamber') + ' — Watch live with real-time MP lookup';
+        })
+        .catch(function () {});
+    })();
+  </script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "efda712258ca4f14a9114090798bd68e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
