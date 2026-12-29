@@ -11,6 +11,9 @@ const WH_ALLOWED_EVENTS = new Set([
   "tracker_view",
   "embed_view",
   "waitlist_signup",
+  "mp_view",
+  "council_view",
+  "links_click",
 ]);
 const WH_ALLOWED_TIERS = new Set(["weekly_briefing", "outcome_alert", "watchdog_pro", "both"]);
 const WH_ALLOWED_ORGS = new Set(["citizen", "charity", "media", "trade_body", "business", "council", "academic", "other"]);
@@ -192,6 +195,19 @@ export default {
     // Backward-compatible redirect: /cabinet/ -> / (preserving ?mp= and ?a=&b= QR deep-links)
     if (url.pathname === "/cabinet" || url.pathname === "/cabinet/" || url.pathname === "/cabinet/index.html") {
       return Response.redirect(`${url.origin}/${url.search}`, 301);
+    }
+
+    // Short vanity redirects for spoken/caption links (preserving query strings)
+    const SHORT_REDIRECTS = {
+      "/grid": "/tools/grid-curtailment/",
+      "/grid/": "/tools/grid-curtailment/",
+      "/nhs": "/action/nhs-pension-2027/",
+      "/nhs/": "/action/nhs-pension-2027/",
+      "/council": "/action/council-transparency/",
+      "/council/": "/action/council-transparency/",
+    };
+    if (Object.prototype.hasOwnProperty.call(SHORT_REDIRECTS, url.pathname)) {
+      return Response.redirect(`${url.origin}${SHORT_REDIRECTS[url.pathname]}${url.search}`, 301);
     }
 
     if (url.pathname === "/api/grid") {

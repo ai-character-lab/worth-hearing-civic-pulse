@@ -4,6 +4,7 @@
   let showAllCabinet = false;
   let ipsaById = new Map();
   let ipsaYear = "";
+  let mpSlugs = {};
 
   const tabBtns = document.querySelectorAll("#cabTabs .tab");
   const panels = {
@@ -248,7 +249,8 @@
         <div class="mp-modal-tabs">
           <button class="mp-modal-tab active" type="button" data-mtab="card">MP CARD &amp; VOTES</button>
           <button class="mp-modal-tab" type="button" data-mtab="receipts">EXPENSES &amp; FINANCIAL INTERESTS</button>
-          <a class="mp-modal-tab" href="https://members.parliament.uk/member/${d.id}/contact" target="_blank" rel="noopener" style="margin-left:auto;text-decoration:none;">PARLIAMENT PROFILE ↗</a>
+          ${mpSlugs[String(d.id)] ? `<a class="mp-modal-tab" href="/mp/${esc(mpSlugs[String(d.id)])}/" style="margin-left:auto;text-decoration:none;">PERMALINK PAGE →</a>` : `<a class="mp-modal-tab" href="https://members.parliament.uk/member/${d.id}/contact" target="_blank" rel="noopener" style="margin-left:auto;text-decoration:none;">PARLIAMENT PROFILE ↗</a>`}
+          ${mpSlugs[String(d.id)] ? `<a class="mp-modal-tab" href="https://members.parliament.uk/member/${d.id}/contact" target="_blank" rel="noopener" style="text-decoration:none;">PARLIAMENT ↗</a>` : ""}
         </div>
         <div class="mp-modal-body">
           <div id="mtab-card">
@@ -457,13 +459,15 @@
   cmpRunBtn?.addEventListener("click", () => runCompare(cmpSelectA.value, cmpSelectB.value));
 
   async function init() {
-    const [cabRes, mpsRes, ipsaRes] = await Promise.all([
+    const [cabRes, mpsRes, ipsaRes, slugRes] = await Promise.all([
       fetch("/api/cabinet").then((r) => r.json()).catch(() => ({ ministers: [] })),
       fetch("/cabinet/mps-index.json").then((r) => r.json()).catch(() => []),
       fetch("/cabinet/ipsa-costs.json").then((r) => r.json()).catch(() => null),
+      fetch("/mp/slugs.json").then((r) => r.json()).catch(() => ({})),
     ]);
     cabinetList = cabRes.ministers || [];
     allMps = Array.isArray(mpsRes) ? mpsRes : [];
+    mpSlugs = slugRes && typeof slugRes === "object" ? slugRes : {};
     if (ipsaRes?.mps) {
       ipsaYear = ipsaRes.financial_year || "";
       ipsaById = new Map(ipsaRes.mps.map((r) => [String(r.id), r]));

@@ -279,3 +279,59 @@ test("all full public HTML pages mount wh-site-header and wh-site-footer", () =>
     assert.doesNotMatch(html, /id="wh-nav-mount"/, `${rel} must not use legacy id="wh-nav-mount"`);
   }
 });
+
+test("short vanity redirects preserve query strings", async () => {
+  for (const [src, dst] of [
+    ["/grid", "https://worthhearing.co.uk/tools/grid-curtailment/"],
+    ["/grid/?src=yt", "https://worthhearing.co.uk/tools/grid-curtailment/?src=yt"],
+    ["/nhs", "https://worthhearing.co.uk/action/nhs-pension-2027/"],
+    ["/council/", "https://worthhearing.co.uk/action/council-transparency/"],
+  ]) {
+    const res = await worker.fetch(new Request(`https://worthhearing.co.uk${src}`), {}, {});
+    assert.equal(res.status, 301, `${src} must return 301`);
+    assert.equal(res.headers.get("Location"), dst, `${src} location mismatch`);
+  }
+});
+
+test("every public HTML page has CF Web Analytics beacon and no personal PII", () => {
+  const testDir = path.dirname(fileURLToPath(import.meta.url));
+  const publicDir = path.join(testDir, "..", "public");
+  const piiRe = /(jeremy\s+elrick|jeremymakesmusic|jeremyelrick881|elrickdigital)/i;
+  let count = 0;
+
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+      } else if (entry.name.endsWith(".html")) {
+        const rel = path.relative(publicDir, fullPath).replaceAll(path.sep, "/");
+        const html = fs.readFileSync(fullPath, "utf8");
+        assert.match(html, /efda712258ca4f14a9114090798bd68e/, `${rel} missing Cloudflare beacon`);
+        assert.doesNotMatch(html, piiRe, `${rel} contains personal PII`);
+        count++;
+      }
+    }
+  }
+
+  walk(publicDir);
+  assert.ok(count >= 670, `Expected >= 670 public HTML pages, found ${count}`);
+});
+
+test("sitemap.xml indexes core tools, actions, councils, and all 650 MPs", () => {
+  const testDir = path.dirname(fileURLToPath(import.meta.url));
+  const xml = fs.readFileSync(path.join(testDir, "..", "public", "sitemap.xml"), "utf8");
+  const locs = xml.match(/<loc>/g) || [];
+  assert.ok(locs.length >= 670, `Expected >= 670 sitemap URLs, found ${locs.length}`);
+  for (const needle of [
+    "https://worthhearing.co.uk/action/",
+    "https://worthhearing.co.uk/action/nhs-pension-2027/",
+    "https://worthhearing.co.uk/action/council-transparency/",
+    "https://worthhearing.co.uk/links/",
+    "https://worthhearing.co.uk/mp/",
+    "https://worthhearing.co.uk/spend/stockport/",
+    "https://worthhearing.co.uk/tools/grid-curtailment/",
+  ]) {
+    assert.ok(xml.includes(needle), `sitemap.xml missing ${needle}`);
+  }
+});

@@ -8,6 +8,7 @@
     { key: "uk-bill", label: "UK Bill", href: "/uk-bill/", desc: "Blair to Starmer cash vs. multi-year pledges" },
     { key: "grid-curtailment", label: "Grid Costs", href: "/tools/grid-curtailment/", desc: "Why UK bills pay wind farms to switch off (£1.46bn+)" },
     { key: "tracker", label: "Tracker", href: "/tracker/", desc: "Manifesto pledges verified against official UK outturns" },
+    { key: "action", label: "Action", href: "/action/", desc: "Open UK consultations & how to respond" },
     { key: "embed", label: "Embed", href: "/embed/", desc: "Free attribution-linked civic widgets for any site" },
     { key: "videos", label: "Videos", href: "/#videos", desc: "Latest Worth Hearing YouTube clips & explainers" },
   ];
@@ -98,8 +99,8 @@
           ${drawerLinks}
         </nav>
         <div class="wh-drawer-foot">
-          <a class="wh-drawer-live" href="https://www.youtube.com/watch?v=sC1zNwkEJdc" target="_blank" rel="noopener">
-            ● 24/7 Westminster Live Map ↗
+          <a class="wh-drawer-live" href="https://www.youtube.com/watch?v=Yw3fS8j08SE" target="_blank" rel="noopener">
+            ● Worth Hearing Live 24/7 ↗
           </a>
         </div>
       </aside>
@@ -141,12 +142,15 @@
           <div>
             <nav class="wh-footer-pages" aria-label="Footer navigation">
               <a href="/">Cabinet &amp; MPs</a>
+              <a href="/mp/">650 MPs</a>
               <a href="/pulse/">Civic Pulse</a>
               <a href="/spend/">Council Spend</a>
               <a href="/uk-bill/">UK Bill</a>
               <a href="/tools/grid-curtailment/">Grid Costs</a>
               <a href="/tracker/">Tracker</a>
+              <a href="/action/">Action</a>
               <a href="/embed/">Embed</a>
+              <a href="/links/">Quick Links</a>
               <a href="/#videos">YouTube Videos</a>
             </nav>
             <p class="wh-footer-meta">

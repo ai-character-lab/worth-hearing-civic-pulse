@@ -6,6 +6,7 @@
   "description": "Worth Hearing — Live UK Parliament Civic Pulse tracker (Bills, Commons & Lords Divisions, Petitions) powered by Open Parliament Licence v3.0 APIs.",
   "scripts": {
     "start": "node src/server.mjs",
+    "build:seo": "node scripts/build_seo_pages.mjs",
     "test": "node --test test/*.test.js",
     "deploy:cf": "npx wrangler deploy",
     "deploy:gcp": "./deploy-cloud-run.sh"
