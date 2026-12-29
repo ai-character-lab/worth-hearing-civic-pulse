@@ -1,6 +1,7 @@
 # Crown Hosting Data Centres (09274699): Verified Press Nudge Brief
 
 **Status:** **Option A approved (`2026-12-28`).** All 4 individual emails are staged as drafts in `worthhearingofficial@gmail.com` `#drafts` (`[LIVE_YT_SHORT_URL]` placeholder held; duplicate sign-off lines cleaned so the branded Worth Hearing HTML signature renders cleanly). One-shot `schedule` job armed for **`Mon 11 Jan 2027, 19:00 GMT`** (30m after OpenPost `b779386d-aef9-49dd-8c62-064ddfcc4a0a` publishes) to inject the verified live YouTube Short URL and schedule-send all 4 for **`Tue 12 Jan 2027, 09:00 GMT`**. Backup reminder set in `To do` for `2027-01-12 09:30 GMT` (also covers manual paste of *The Register* Hush Line tip).  
+**Dedicated landing page added (`2026-12-29`):** `https://worthhearing.co.uk/crown?src=outreach-media` (`301` → `/action/crown-hosting/` with 10-second MP-question builder & dated 26 Jan FOI-reply email card). Note: the 4 already-staged Gmail drafts currently link `https://worthhearing.co.uk/tracker/?src=outreach-media`, which now displays a prominent top Active Briefs banner straight to `/action/crown-hosting/` (optional 1-line link swap to `/crown?src=outreach-media` awaits owner nod).  
 **Sender account (brand-only):** `worthhearingofficial@gmail.com` (never personal email/name; zero PII; zero bulk CCs; zero prose em-dashes or en-dashes).  
 **Scheduled send window:** **Tue 12 Jan 2027, 09:00 GMT** (morning after the `Mon 11 Jan 2027, 18:30 GMT` Worth Hearing reel publishes live across YT/IG/FB/TT).
 
